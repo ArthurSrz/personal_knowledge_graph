@@ -335,3 +335,11 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-11-30 15:19:41 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
 - 2026-11-30 15:20:58 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
 - 2026-11-30 15:51:14 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
+- 2026-11-30 15:56:57 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
+- 2026-11-30 15:58:13 · `mcp` · upsert · **acceptée** · [[clarifeye]]
+- 2026-11-30 15:58:19 · `mcp` · upsert · **acceptée** · [[sources]]
+- 2026-11-30 15:58:25 · `mcp` · upsert · **acceptée** · [[shared rules across knowledge stores]]
+- 2026-11-30 15:58:30 · `mcp` · upsert · **acceptée** · [[artifact]]
+- 2026-11-30 15:58:36 · `mcp` · upsert · **acceptée** · [[skill reading rules through a store link]]
+- 2026-11-30 15:58:56 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
+- 2026-11-30 16:01:49 · `d8743fe6` · block · **acceptée (Stop)** · changeset depuis a5624e6

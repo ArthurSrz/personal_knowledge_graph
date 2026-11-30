@@ -8,4 +8,4 @@ kg:value: "correct rules read; about 8 minutes per run; organisation template in
 ---
 Several [[skills]] were written to read the method's rules, templates and vocabulary from a master store at each run instead of carrying copies. The rules they applied were the current ones.
 
-Two costs: retrieval through the link is search only, so a rule-heavy run took about eight minutes; and an organisation-wide design template stayed invisible to a dependent store until it was added there by hand. Sharing the master's navigation tools would cut the first.
+Two costs: retrieval through the link was search only, so a rule-heavy run took about eight minutes; and an organisation-wide design template stayed invisible to a dependent store until it was added there by hand. Sharing the master's navigation tools would cut the first; the links were later configured to share them (document outline, document retrieval, chunk reading) along with all artifacts and the library.
