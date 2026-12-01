@@ -29,6 +29,9 @@ Once written down, a statement does not carry the same weight depending on who b
 Rules:
 - A statement only moves up a grade through a new event (a review, a decision). Rewriting it in impersonal form does not change its grade.
 - A grade-1 proposal that contradicts a grade-2 fact is not a [[logical contradiction]]: it is the gap between what should be and what is (see [[normative statement]]).
-- A correction from the source itself stays grade 1. Only a reviewer moves it to grade 2.
+- A correction from the source itself stays grade 1. Only a reviewer moves it to grade 2. The same person repeating a point in another meeting is continuity, not corroboration.
+- Designating someone as the authority lifts only their explicit prescriptions to grade 3, as working rules, not an organisation-wide publication. Their hypotheses, examples and "we could…" stay grade 1.
+- Grade 2 has two strengths: a source shows that a reference exists, or it shows that the practice is deployed. Say which one.
+- Each grade has its own place in the artifacts. Grade 3 goes in the method's rules, grade 2 in teaching examples (only where the method lacks one), and grade 1 in the test plan as hypotheses to watch, dated. See [[three grades, three destinations]].
 
 **Example:** an expert writes down how a piece of equipment must be handled, then corrects what an agent misunderstood. Both stay grade 1 until a second expert reviews them (grade 2). Only a decision signed by the person in charge turns them into a rule (grade 3).

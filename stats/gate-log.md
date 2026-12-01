@@ -371,3 +371,8 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-01 10:48:11 · `32eeea9c` · block · **acceptée (Stop)** · changeset depuis 631ebe5
 - 2026-12-01 10:50:12 · `32eeea9c` · block · **acceptée (Stop)** · changeset depuis 631ebe5
 - 2026-12-01 10:51:03 · `32eeea9c` · block · **acceptée (Stop)** · changeset depuis 631ebe5
+- 2026-12-01 10:56:04 · `32eeea9c` · block · **acceptée (Stop)** · changeset depuis 631ebe5
+- 2026-12-01 11:03:25 · `mcp` · upsert · **acceptée** · [[review interview with the method's authority]]
+- 2026-12-01 11:03:34 · `mcp` · upsert · **acceptée** · [[every interview statement filed at its grade]]
+- 2026-12-01 11:03:48 · `mcp` · upsert · **acceptée** · [[three grades, three destinations]]
+- 2026-12-01 11:04:37 · `0b79bd1b` · block · **acceptée (Stop)** · changeset depuis bbbd3f6
