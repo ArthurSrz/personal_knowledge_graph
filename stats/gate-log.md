@@ -376,3 +376,5 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-01 11:03:34 · `mcp` · upsert · **acceptée** · [[every interview statement filed at its grade]]
 - 2026-12-01 11:03:48 · `mcp` · upsert · **acceptée** · [[three grades, three destinations]]
 - 2026-12-01 11:04:37 · `0b79bd1b` · block · **acceptée (Stop)** · changeset depuis bbbd3f6
+- 2026-12-01 11:06:27 · `0b79bd1b` · block · **acceptée (Stop)** · changeset depuis bbbd3f6
+- 2026-12-01 11:15:12 · `e0734213` · block · **acceptée (Stop)** · changeset depuis 2d6c1f2
