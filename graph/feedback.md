@@ -3,8 +3,8 @@ skos:related:
   - "[[feedback loops]]"
   - "[[content curation]]"
 skos:scopeNote:
-  - "In Clarifeye: the signals (ratings, notes, comments) users leave on answers and artifacts, which restart the curation loop."
+  - Wikidata (wd:Q183635) defines feedback as a process; here it is the information returned, and the process is feedback loops. Hence no skos:exactMatch.
 iso-thes:broaderGeneric:
   - "[[information]]"
 ---
-Information about the result of an [[action]], returned to whoever acted so they can adjust. It is what closes [[feedback loops]]; in [[content curation]] it decides which [[artifact]] gets updated next.
+[[information]] about the result of an [[action]], returned to whoever acted so they can adjust. It is what closes [[feedback loops]]; in [[content curation]] it decides which [[artifact]] gets updated next.
