@@ -1,13 +1,17 @@
 ---
+iso-thes:broaderGeneric:
+  - "[[information content entity]]"
 iso-thes:broaderPartitive:
   - "[[knowledge base]]"
 skos:related:
   - "[[clarifeye]]"
   - "[[source of information]]"
-iso-thes:broaderGeneric:
-  - "[[information content entity]]"
-skos:scopeNote: Designate the content attached to each store, not the term used in the UI
+skos:scopeNote: "Designates the content attached to each store (a type), not the Sources screen of the Clarifeye interface (an individual) ; defined by origin: excludes reference answers, which the interface shows under Sources but which are written in the store from feedback ; No Wikidata QID: Clarifeye-specific term."
 ---
-The [[documents]] of one [[clarifeye]] store (PDF, Word, spreadsheets, slides), indexed into chunks and searchable by the store's [[agent]] through retrieval and navigation [[tools]]. They can be grouped into collections, and an [[object]] [[class]] can extract structured entries from a document (for example, a [[vocabulary]] export read entry by entry).
+The external information content one [[clarifeye]] store can [[reach]]: [[documents]] uploaded or synced through connectors, and [[tools]] on external [[MCP server]]s that the store's [[agent]] calls live, without storing their content. [[Documents]] are indexed into chunks and searchable through retrieval and navigation [[tools]].
 
-Sources are [[evidence]], not curated [[knowledge]]: what is decided from them is written into an [[artifact]]. Through a store link, another store's [[agent]] can [[search]] them read-only, when needed, without copying them.
+[[Documents]] can be grouped into collections, and an [[object]] [[class]] can extract structured entries from them (for example, a [[vocabulary]] export read entry by entry).
+
+Sources are produced outside [[clarifeye]] and are the raw matter from which curated [[knowledge]] is made.
+
+Through a store link, another store's [[agent]] can [[search]] them read-only, when needed, without copying them.
