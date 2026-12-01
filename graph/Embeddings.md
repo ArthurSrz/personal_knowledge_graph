@@ -1,9 +1,9 @@
 ---
 dcterms:isReferencedBy:
-  - "Distributed Representations (Hinton, 1984)"
-  - "A Neural Probabilistic Language Model (Bengio et al., 2003)"
-  - "Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)"
-  - "Distributed Representations of Words and Phrases (Mikolov et al., 2013)"
+  - Distributed Representations (Hinton, 1984)
+  - A Neural Probabilistic Language Model (Bengio et al., 2003)
+  - Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)
+  - Distributed Representations of Words and Phrases (Mikolov et al., 2013)
 entity: "[[data structure]]"
 storedInto: "[[vector database]]"
 represents:
@@ -19,7 +19,7 @@ skos:narrower:
   - "[[Sentence embeddings]]"
   - "[[Document embeddings]]"
   - "[[Graph embeddings]]"
-skos:broader: "[[Natural Language Processing]]"
+skos:broader: "[[natural language processing]]"
 ---
 
 A vector representation of a [[token]] 
@@ -95,7 +95,7 @@ J = Σᵢⱼ f(Xᵢⱼ)(wᵢᵀw̃ⱼ + bᵢ + b̃ⱼ - [[log]] Xᵢⱼ)²
 
 1. **Information Retrieval**: Semantic [[search]]
 2. **Recommendation Systems**: Item similarity
-3. **[[Natural Language Processing]]**: Text [[classification]], translation
+3. **[[natural language processing]]**: Text [[classification]], translation
 4. **[[computer vision]]**: Image retrieval
 5. **Bioinformatics**: Protein function [[prediction]]
 

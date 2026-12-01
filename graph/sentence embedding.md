@@ -1,12 +1,12 @@
 ---
-skos:exactMatch: "wd:Q29043221"
+skos:exactMatch: wd:Q29043221
 iso-thes:broaderGeneric:
   - "[[embedding]]"
   - "[[natural language processing]]"
 skos:related:
   - "[[Word embeddings]]"
 kg:uses:
-  - "[[Natural Language Processing]]"
+  - "[[natural language processing]]"
   - "[[artificial neural network]]"
   - "[[cosine similarity]]"
 ---

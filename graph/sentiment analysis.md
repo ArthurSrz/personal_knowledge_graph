@@ -1,4 +1,4 @@
 ---
-skos:broader: "[[Natural Language Processing]]"
+skos:broader: "[[natural language processing]]"
 ---
-Application of [[Natural Language Processing]]
+Application of [[natural language processing]]

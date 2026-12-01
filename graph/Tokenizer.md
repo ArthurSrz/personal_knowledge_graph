@@ -1,6 +1,6 @@
 ---
 skos:related: "[[Word embeddings]]"
-skos:broader: "[[Natural Language Processing]]"
+skos:broader: "[[natural language processing]]"
 ---
 
 Pre-processes [[inputs]] for [[large language model]] to use [[data]]. 

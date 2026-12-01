@@ -6,7 +6,7 @@ Trainer is a high-level [[training]] API [[class]] in the [[Hugging Face]] [[Tra
 ## Historical Development
 
 1. **[[Transformers]] Library (2019)**: Initial implementation
-2. **Wolf et al. Paper (2019)**: "HuggingFace's [[Transformers]]: [[State-of-the-art]] [[Natural Language Processing]]"
+2. **Wolf et al. Paper (2019)**: "HuggingFace's [[Transformers]]: [[State-of-the-art]] [[natural language processing]]"
 3. **API Standardization**: Unified [[training]] interface
 4. **Continuous Evolution**: Regular [[feature]] additions
 
@@ -195,7 +195,7 @@ The Trainer [[class]] has:
 
 ## References
 
-Wolf, T., Debut, L., et al. (2019). HuggingFace's [[Transformers]]: [[State-of-the-art]] [[Natural Language Processing]]. arXiv preprint arXiv:1910.03771.
+Wolf, T., Debut, L., et al. (2019). HuggingFace's [[Transformers]]: [[State-of-the-art]] [[natural language processing]]. arXiv preprint arXiv:1910.03771.
 
 [[Hugging Face]] [[documentation]]. (2024). Trainer. Retrieved from https://huggingface.co/docs/transformers/main_classes/trainer
 

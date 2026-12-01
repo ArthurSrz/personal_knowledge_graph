@@ -1,13 +1,13 @@
 ---
-skos:exactMatch: "wd:Q18395344"
+skos:exactMatch: wd:Q18395344
 dcterms:isReferencedBy:
-  - "Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)"
-  - "Distributed Representations of Words and Phrases (Mikolov et al., 2013)"
+  - Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)
+  - Distributed Representations of Words and Phrases (Mikolov et al., 2013)
   - "GloVe: Global Vectors for Word Representation (Pennington et al., 2014)"
-  - "A Neural Probabilistic Language Model (Bengio et al., 2003)"
+  - A Neural Probabilistic Language Model (Bengio et al., 2003)
 iso-thes:broaderGeneric: "[[Distributed representation]]"
 kg:usedBy:
-  - "[[Natural Language Processing]]"
+  - "[[natural language processing]]"
   - "[[deep learning]]"
 techniques:
   - "[[Word2Vec]]"

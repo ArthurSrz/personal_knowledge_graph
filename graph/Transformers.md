@@ -6,7 +6,7 @@ processes: "[[Word embeddings]]"
 foundationFor:
   - "[[BERT]]"
   - "[[GPT2]]"
-  - "[[Natural Language Processing]]"
+  - "[[natural language processing]]"
 skos:broader: "[[deep learning]]"
 ---
 
@@ -95,4 +95,4 @@ Transformers can work using:
 - [[large language model]] - Built on transformer architecture
 - [[Embeddings]] - Input representation for transformers
 
-See also: [[Natural Language Processing]], [[deep learning]], [[Self-attention]], [[Multi-head attention]]
+See also: [[natural language processing]], [[deep learning]], [[Self-attention]], [[Multi-head attention]]

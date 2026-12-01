@@ -1,15 +1,15 @@
 ---
 dcterms:isReferencedBy:
-  - "Discriminability-Based Transfer between Neural Networks (Pratt, 1993)"
-  - "A Survey on Transfer Learning (Pan & Yang, 2010)"
-  - "How transferable are features in deep neural networks? (Yosinski et al., 2014)"
-  - "Deep Learning of Representations for Unsupervised and Transfer Learning (Bengio, 2012)"
+  - Discriminability-Based Transfer between Neural Networks (Pratt, 1993)
+  - A Survey on Transfer Learning (Pan & Yang, 2010)
+  - How transferable are features in deep neural networks? (Yosinski et al., 2014)
+  - Deep Learning of Representations for Unsupervised and Transfer Learning (Bengio, 2012)
 implements: "[[fine-tuning]]"
 kg:usedBy:
   - "[[deep learning]]"
   - "[[Neural network models]]"
   - "[[computer vision]]"
-  - "[[Natural Language Processing]]"
+  - "[[natural language processing]]"
 benefitFrom: "[[Pre-trained models]]"
 reducesNeedFor: "[[Large datasets]]"
 accelerates: "[[Model training]]"
