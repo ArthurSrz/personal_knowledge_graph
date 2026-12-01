@@ -1,26 +1,26 @@
 ---
 iso-thes:broaderGeneric:
   - "[[graph/unfinished creative work]]"
-  - "[[graph/document]]"
+  - "[[documents]]"
   - "[[graph/edition]]"
 followed by: "[[graph/clean copy]]"
 skos:scopeNote:
-  - "Different from [[Brulion]]."
+  - Different from [[Brulion]].
   - "Clarifeye: an artifact is in draft when its head version is newer than its published version; agents read the published one."
-skos:exactMatch: "wd:Q560361"
+skos:exactMatch: wd:Q560361
 skos:altLabel:
-  - "ébauche"
-  - "brouillon"
-  - "premier jet"
-  - "première ébauche"
-  - "travail en cours"
-  - "draft"
-  - "first draft"
-  - "second draft"
-  - "draft copy"
-  - "first sketch"
-  - "work in progress"
-  - "stub"
+  - ébauche
+  - brouillon
+  - premier jet
+  - première ébauche
+  - travail en cours
+  - draft
+  - first draft
+  - second draft
+  - draft copy
+  - first sketch
+  - work in progress
+  - stub
 ---
 Version préliminaire et non finalisée d'un document ou d'une œuvre en cours de travail.
 

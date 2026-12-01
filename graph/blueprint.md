@@ -1,9 +1,9 @@
 ---
 iso-thes:broaderGeneric:
   - "[[print]]"
-  - "[[document]]"
+  - "[[documents]]"
 skos:scopeNote:
-  - "Different from [[whiteprint]]."
+  - Different from [[whiteprint]].
 made from material:
   - "[[tracing cloth]]"
   - "[[paper]]"

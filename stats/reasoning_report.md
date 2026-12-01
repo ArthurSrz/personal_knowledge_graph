@@ -91,7 +91,7 @@
 - backward chaining: broader → [[db/inference]]
 - bijectivity: broader → [[db/injection]]
 - bijectivity: broader → [[db/surjective function]]
-- blueprint: broader → [[document]]
+- blueprint: broader → [[documents]]
 - blueprint: broader → [[print]]
 - bundle: broader → [[transport unit]]
 - causal inference: broader → [[causal reasoning]]

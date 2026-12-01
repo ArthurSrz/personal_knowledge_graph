@@ -14,13 +14,13 @@ dcterms:isReferencedBy:
   - "[[graph/Encyclopædia Britannica 11th edition]]"
   - "[[graph/Brockhaus and Efron Encyclopedic Dictionary]]"
 skos:scopeNote:
-  - "Different from [[written contract]]."
-  - "Different from [[memorandum of understanding]]."
+  - Different from [[written contract]].
+  - Different from [[memorandum of understanding]].
 skos:broader: "[[graph/contract law]]"
 has contributing factor: "[[graph/agreement]]"
 has part: "[[graph/contracting party]]"
 iso-thes:broaderInstantial: "[[graph/legal term or legal concept]]"
-iso-thes:broaderPartitive: "[[graph/document]]"
+iso-thes:broaderPartitive: "[[documents]]"
 participant: "[[graph/legal person]]"
 skos:closeMatch: "[[graph/Q141239420]]"
 iso-thes:broaderGeneric:
@@ -28,5 +28,5 @@ iso-thes:broaderGeneric:
   - "[[graph/promise]]"
   - "[[graph/legal transaction]]"
   - "[[graph/agreement]]"
-skos:exactMatch: "wd:Q93288"
+skos:exactMatch: wd:Q93288
 ---
