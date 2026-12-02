@@ -2778,5 +2778,15 @@
     "rich": 52,
     "links": 3104,
     "avg_score": 14.0
+  },
+  {
+    "date": "2026-12-02",
+    "total": 1113,
+    "empty": 689,
+    "stubs": 234,
+    "medium": 137,
+    "rich": 53,
+    "links": 3148,
+    "avg_score": 14.2
   }
 ]
