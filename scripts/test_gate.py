@@ -70,6 +70,24 @@ class Unit(unittest.TestCase):
         self.assertIn("disjoint_violation", kinds({"x": note(subclass_of=["c1", "c2"])}))
         self.assertEqual(set(), kinds({"x": note(subclass_of="c1")}))
 
+    def test_s46(self):
+        # SKOS S46: exactMatch is disjoint with broadMatch / narrowMatch / relatedMatch
+        self.assertIn("s46_violation", kinds({"a": note(**{"skos:exactMatch": "b", "skos:relatedMatch": "b"}), "b": ""}))
+        self.assertIn("s46_violation", kinds({"a": note(**{"skos:exactMatch": "b"}), "b": note(**{"skos:broadMatch": "a"})}))
+        self.assertEqual(set(), kinds({"a": note(**{"skos:closeMatch": "b", "skos:relatedMatch": "b"}), "b": ""}))
+
+    def test_scheme_crossing(self):
+        ui = {"skos:inScheme": "ui"}
+        base = {"ui": "---\ndcterms:type: ConceptScheme\n---\n"}
+        # hierarchy from an interface note into the domain (default scheme) is refused…
+        self.assertIn("scheme_crossing", kinds({**base, "x": note(**ui, **{"iso-thes:broaderGeneric": "c1"})}))
+        # …in both directions, and through the inverse spelling
+        self.assertIn("scheme_crossing", kinds({**base, "x": note(**ui), "c3": note(**{"iso-thes:broaderPartitive": "x"})}))
+        self.assertIn("scheme_crossing", kinds({**base, "x": note(**ui), "c3": note(**{"has part": "x"})}))
+        # hierarchy inside one scheme, and mappings across schemes, are fine
+        self.assertEqual(set(), kinds({**base, "x": note(**ui), "y": note(**ui, **{"iso-thes:broaderPartitive": "x"})}))
+        self.assertEqual(set(), kinds({**base, "x": note(**ui, **{"skos:relatedMatch": "c1", "skos:closeMatch": "c2"})}))
+
     def test_schema_keys(self):
         # keys written by the ontology migration carry the same semantics
         self.assertIn("disjoint_violation", kinds({"x": note(**{"iso-thes:broaderGeneric": ["c1", "c2"]})}))

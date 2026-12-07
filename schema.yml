@@ -43,7 +43,8 @@ classes:
   Goal:      {alignment: "IAO objective specification", description: "an intended result and its success criterion"}
   Pattern:   {alignment: "IAO plan specification", description: "a reusable combination: concepts in roles, for a situation, towards a goal"}
   Case:      {alignment: "BFO process; prov:Activity", description: "a real application with its observed outcome"}
-disjoint_classes: [Concept, Situation, Goal, Pattern, Case]
+  ConceptScheme: {alignment: skos:ConceptScheme, description: "a vocabulary kept apart from the others (e.g. an interface's labels); notes without skos:inScheme belong to the default scheme, this graph"}
+disjoint_classes: [Concept, Situation, Goal, Pattern, Case, ConceptScheme]
 
 # ── Properties ────────────────────────────────────────────────────────
 properties:
@@ -73,8 +74,21 @@ properties:
   skos:altLabel:   {standard: skos, range: literal, aliases: [aliases], fromWikidata: [P1813]}   # short name
   skos:definition: {standard: skos, range: literal, cardinality: "0..1", aliases: [description]}
   skos:scopeNote:  {standard: skos, range: literal, fromWikidata: [P1889]}                       # different from
-  skos:exactMatch: {standard: skos, range: iri, aliases: [wikidata entity id, exact match, sameAs], note: "wikidata entity id Qn → wd:Qn"}
-  skos:closeMatch: {standard: skos, range: iri, aliases: [said to be the same as, equivalent class], note: "also every Wikidata external identifier (Stack Exchange tag, GitHub topic…)"}
+  skos:exactMatch: {standard: skos, subPropertyOf: skos:closeMatch, symmetric: true, range: iri, aliases: [wikidata entity id, exact match, sameAs], note: "wikidata entity id Qn → wd:Qn; or a [[note]] of ANOTHER concept scheme (no tension)"}
+  skos:closeMatch: {standard: skos, subPropertyOf: skos:mappingRelation, symmetric: true, range: iri, aliases: [said to be the same as, equivalent class], note: "also every Wikidata external identifier (Stack Exchange tag, GitHub topic…); or a [[note]] of another concept scheme"}
+
+  # Concept schemes and cross-scheme alignment (SKOS §10). Mapping properties link
+  # notes of DIFFERENT schemes; hierarchy never crosses a scheme (gate: scheme_crossing).
+  # The mapping chosen records the tension between the two vocabularies.
+  skos:inScheme:
+    standard: skos
+    range: ConceptScheme
+    cardinality: "0..1"
+    note: "absent = the default scheme (this graph, the domain)"
+  skos:mappingRelation: {standard: skos, subPropertyOf: skos:semanticRelation, note: "parent of the mapping properties, never written"}
+  skos:broadMatch:   {standard: skos, subPropertyOf: skos:mappingRelation, inverse: skos:narrowMatch, note: "the target, in another scheme, covers more"}
+  skos:narrowMatch:  {standard: skos, subPropertyOf: skos:mappingRelation, inverse: skos:broadMatch, note: "the target, in another scheme, covers less"}
+  skos:relatedMatch: {standard: skos, subPropertyOf: skos:mappingRelation, symmetric: true, note: "associated across schemes, not the same thing; SKOS S46: disjoint with exactMatch"}
 
   # Semantic layer — hierarchy (SKOS + ISO 25964 sub-properties of skos:broader)
   skos:broader:

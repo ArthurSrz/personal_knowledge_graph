@@ -62,6 +62,14 @@ RELATION_MAP = {
     "kg:uses": "uses",
     "kg:dependsOn": "depends_on",
     "kg:hasUse": "has_use",
+    # Concept schemes and cross-scheme mappings (SKOS §10). Wikidata values
+    # (wd:Q…) carry no [[link]], so only note-to-note mappings become facts.
+    "skos:inScheme": "in_scheme",
+    "skos:exactMatch": "exact_match",
+    "skos:closeMatch": "close_match",
+    "skos:broadMatch": "broad_match",
+    "skos:narrowMatch": "narrow_match",
+    "skos:relatedMatch": "related_match",
 }
 INFERRED_DIR = Path(__file__).resolve().parent.parent / "inferred"
 
@@ -129,6 +137,17 @@ SKOS_RULES = [
     # by individual_cross_violations(): the engine ignores `not`.
     "cross_candidate(X, Y) :- type_of(X, Y), ancestor(X, Z), disjoint_s(Y, Z)",
     "cross_candidate(X, Z) :- type_of(X, Y), ancestor(X, Z), disjoint_s(Y, Z)",
+    # SKOS S46: exactMatch is disjoint with broadMatch and relatedMatch
+    # (narrowMatch is broadMatch read backwards). All checked both ways.
+    "exact_s(X, Y) :- exact_match(X, Y)",
+    "exact_s(X, Y) :- exact_match(Y, X)",
+    "loose_s(X, Y) :- broad_match(X, Y)",
+    "loose_s(X, Y) :- broad_match(Y, X)",
+    "loose_s(X, Y) :- narrow_match(X, Y)",
+    "loose_s(X, Y) :- narrow_match(Y, X)",
+    "loose_s(X, Y) :- related_match(X, Y)",
+    "loose_s(X, Y) :- related_match(Y, X)",
+    "s46_violation(X, Y) :- exact_s(X, Y), loose_s(X, Y)",
 ]
 
 
@@ -319,6 +338,38 @@ def individual_cross_violations(engine):
     return sorted(out)
 
 
+HIERARCHY_RELS = {"broader", "narrower", "shelved", "shelved_inv", "part_of", "has_part", "instance_of"}
+
+
+def scheme_crossings(notes, filenames):
+    """Hierarchical edges that cross a concept-scheme boundary, as (X, Y) name pairs.
+
+    notes: {note name: {canonical relation: [target names]}}, as load_notes builds it.
+      A note's scheme is the target of its "in_scheme" relation; no "in_scheme" means
+      the default scheme (the domain graph): represent it as None.
+    filenames: {lowercase name: real name}; resolve a target with resolve_target(t, filenames).
+    HIERARCHY_RELS lists the relations that count as hierarchy.
+    Schemes may only be linked by mappings (exact_match, close_match, broad_match…).
+    """
+    note_to_scheme = {}
+    for name, rels in notes.items():
+        scheme_targets = rels.get("in_scheme")
+        if scheme_targets:
+            note_to_scheme[name] = resolve_target(scheme_targets[0], filenames)
+        else:
+            note_to_scheme[name] = None
+
+    out = set()
+    for name, rels in notes.items():
+        for rel in HIERARCHY_RELS & rels.keys():
+            for t in rels[rel]:
+                target = resolve_target(t, filenames)
+                # a target without a note (broken link) counts as the domain: None
+                if note_to_scheme[name] != note_to_scheme.get(target):
+                    out.add((name, target))
+    return sorted(out)
+
+
 # ── Gate: the single judge of "coherent" (hooks, MCP, CI all call this) ──
 
 LOGIC_KINDS = {
@@ -329,6 +380,8 @@ LOGIC_KINDS = {
     "part_cycle": "cycle partie–tout",
     "part_category_violation": "partie et tout de catégories disjointes",
     "cross_violation": "croisement des niveaux (instance/sous-classe)",
+    "s46_violation": "SKOS S46 (exactMatch + broad/relatedMatch)",
+    "scheme_crossing": "hiérarchie entre deux schémas de concepts",
 }
 
 
@@ -339,9 +392,11 @@ def logic_violations(overlay=None):
     engine, _, _ = load_reasoner(notes, filenames, atom_of)
     n = lambda a: name_of.get(a, a)
     out = {("in_cycle", n(r["X"]), n(r["X"])) for r in engine.query("in_cycle(?X)") or []}
-    for kind in ("conflict", "s27_violation", "disjoint_violation", "part_cycle", "part_category_violation"):
+    for kind in ("conflict", "s27_violation", "disjoint_violation", "part_cycle", "part_category_violation",
+                 "s46_violation"):
         out |= {(kind, n(r["X"]), n(r["Y"])) for r in engine.query(f"{kind}(?X, ?Y)") or []}
     out |= {("cross_violation", n(x), n(y)) for x, y in individual_cross_violations(engine)}
+    out |= {("scheme_crossing", x, y) for x, y in scheme_crossings(notes, filenames)}
     return out, notes, filenames
 
 
@@ -393,6 +448,11 @@ def proof(kind, x, y, notes, filenames):
     opp = sym("opposite_of")
     rel = sym("related")
     nav = _edges(notes, filenames, {"broader", "shelved", "part_of", "instance_of"})
+    if kind == "s46_violation":
+        return [f"{x} —exactMatch— {y}", f"{x} —broad/narrow/relatedMatch— {y}"]
+    if kind == "scheme_crossing":
+        return [_path(_edges(notes, filenames, HIERARCHY_RELS), x, y) or f"{x} —hiérarchie— {y}",
+                f"{x} et {y} n'appartiennent pas au même skos:inScheme"]
     if kind == "in_cycle":
         return [_path(hier, x, x) or _path(_edges(notes, filenames, {"shelved"}), x, x)]
     if kind == "part_cycle":
@@ -434,6 +494,10 @@ def hint(kind):
         return "Une partie et son tout doivent être du même côté (occurrent / continuant) : remplacer « part of » par « has use », « uses » ou une relation de participation."
     if kind == "cross_violation":
         return "Supprimer la relation entre deux concepts croisés (un concept ne peut pas être lié à un concept qu'il traverse)."
+    if kind == "s46_violation":
+        return "Choisir un seul alignement : exactMatch (même chose) exclut broadMatch, narrowMatch et relatedMatch."
+    if kind == "scheme_crossing":
+        return "Entre deux schémas, remplacer la hiérarchie par un alignement (exactMatch, closeMatch, broadMatch, narrowMatch, relatedMatch)."
     
     return "Remplacer le lien hiérarchique fautif par une relation transversale."
 

@@ -98,7 +98,8 @@ def check(notes):
     by_q = collections.defaultdict(list)
     for name, fm in notes.items():
         for q in as_list(fm.get("wikidata entity id")) + as_list(fm.get("skos:exactMatch")):
-            by_q[str(q).replace("wd:", "")].append(name)
+            if "[[" not in str(q):  # a [[note]] is a cross-scheme mapping, not a Wikidata id
+                by_q[str(q).replace("wd:", "")].append(name)
     for q, names in sorted(by_q.items()):
         if len(names) > 1:
             findings["Doublons : même exactMatch"].append(f"{q}: " + ", ".join(names))
