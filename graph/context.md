@@ -13,4 +13,5 @@ dcterms:isReferencedBy:
 skos:broader:
   - "[[graph/communication]]"
   - "[[process]]"
+iso-thes:broaderPartitive:
 ---
