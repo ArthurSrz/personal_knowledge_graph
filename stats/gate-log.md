@@ -392,3 +392,26 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-07 13:23:17 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
 - 2026-12-07 17:07:48 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
 - 2026-12-07 17:14:59 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 17:22:29 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 17:25:02 · `mcp` · upsert · **acceptée** · [[Clarifeye interface]]
+- 2026-12-07 17:25:08 · `mcp` · upsert · **acceptée** · [[personal knowledge graph]]
+- 2026-12-07 17:25:14 · `mcp` · upsert · **acceptée** · [[document library]]
+- 2026-12-07 17:25:43 · `mcp` · upsert · **acceptée** · [[Knowledge Stores (Clarifeye interface)]]
+- 2026-12-07 17:25:49 · `mcp` · upsert · **acceptée** · [[Put knowledge to work (Clarifeye interface)]]
+- 2026-12-07 17:25:55 · `mcp` · upsert · **acceptée** · [[Home (Clarifeye interface)]]
+- 2026-12-07 17:26:01 · `mcp` · upsert · **acceptée** · [[Work with Clara (Clarifeye interface)]]
+- 2026-12-07 17:26:07 · `mcp` · upsert · **acceptée** · [[Artifacts (Clarifeye interface)]]
+- 2026-12-07 17:26:13 · `mcp` · upsert · **acceptée** · [[Settings (Clarifeye interface)]]
+- 2026-12-07 17:26:19 · `mcp` · upsert · **acceptée** · [[Need Help? (Clarifeye interface)]]
+- 2026-12-07 17:26:25 · `mcp` · upsert · **acceptée** · [[CONTEXT (Clarifeye interface)]]
+- 2026-12-07 17:26:52 · `mcp` · upsert · **acceptée** · [[Sources (Clarifeye interface)]]
+- 2026-12-07 17:26:58 · `mcp` · upsert · **acceptée** · [[Document Library (Clarifeye interface)]]
+- 2026-12-07 17:27:04 · `mcp` · upsert · **acceptée** · [[Connectors (Clarifeye interface)]]
+- 2026-12-07 17:27:10 · `mcp` · upsert · **acceptée** · [[Reference Answers (Clarifeye interface)]]
+- 2026-12-07 17:27:17 · `mcp` · upsert · **acceptée** · [[External MCPs (Clarifeye interface)]]
+- 2026-12-07 17:27:23 · `mcp` · upsert · **acceptée** · [[Inbox (Clarifeye interface)]]
+- 2026-12-07 17:27:29 · `mcp` · upsert · **acceptée** · [[Meetings (Clarifeye interface)]]
+- 2026-12-07 17:27:36 · `mcp` · upsert · **acceptée** · [[Interviews (Clarifeye interface)]]
+- 2026-12-07 17:27:42 · `mcp` · upsert · **acceptée** · [[Signals (Clarifeye interface)]]
+- 2026-12-07 17:27:57 · `mcp` · upsert · **acceptée** · [[sibling menu items divided by different principles]]
+- 2026-12-07 17:29:02 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b

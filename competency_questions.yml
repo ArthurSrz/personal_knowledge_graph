@@ -35,6 +35,13 @@ questions:
     priority: 2
     requires: [broader]
 
+  # ── Concept schemes and alignment ─────────────────────────────────
+  - question: "Which interface labels have no exactMatch in the domain (where does the interface diverge from the concepts)?"
+    category: alignment
+    priority: 1
+    requires: [in_scheme, exact_match]
+    note: "Notes with skos:inScheme [[Clarifeye interface]] lacking skos:exactMatch; the mapping used instead (close/broad/narrow/relatedMatch) measures the tension"
+
   # ── Associations ──────────────────────────────────────────────────
   - question: "What concepts are semantically related to a given concept?"
     category: association

@@ -3,7 +3,7 @@
 ## Questions your graph can answer
 
 
-### `broader` — 270 edges across 203 notes (strong)
+### `broader` — 278 edges across 211 notes (strong)
 
 - What is the parent domain of {X}?
 - What are all subtypes of {X}?
@@ -23,7 +23,7 @@
 
 - What is the opposite of {X}?
 
-### `related` — 195 edges across 89 notes (strong)
+### `related` — 251 edges across 110 notes (strong)
 
 - What concepts are semantically related to {X}?
 
@@ -32,30 +32,31 @@
 - What tools or techniques does {X} use?
 - Which concepts use {X}?
 
-### Inferred predicates (via 37 Datalog rules)
+### Inferred predicates (via 46 Datalog rules)
 
 
-**`ancestor`** — 483 derived facts
+**`ancestor`** — 502 derived facts
 
 - Is {X} a (transitive) specialization of {Y}?
 - What are all ancestors of {X} up to the root?
 
-**`related_s`** — 368 derived facts
+**`related_s`** — 480 derived facts
 
 - What concepts are related to {X} (including symmetric)?
 
 ## User-defined competency questions
 
 
-**9/21** answerable
+**10/22** answerable
 
 
-### Answerable (9)
+### Answerable (10)
 
 - [hierarchy] What is the parent domain of a given concept?
 - [hierarchy] What are all the subtypes of a given concept?
 - [hierarchy] What is the full ancestor chain from a concept up to a root?
 - [hierarchy] Which concepts are root concepts (no broader parent)?
+- [alignment] Which interface labels have no exactMatch in the domain (where does the interface diverge from the concepts)?
 - [association] What concepts are semantically related to a given concept?
 - [association] What is the opposite of a given concept?
 - [dependency] What tools or techniques does a given concept use?
@@ -94,8 +95,10 @@
 
 ### Unused relation types
 
+- `broad_match`
 - `constructed_with`
 - `contributing_factor`
+- `narrow_match`
 - `studied_in`
 
 ### Thin coverage (<5 notes)
