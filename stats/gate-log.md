@@ -386,3 +386,6 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-07 12:03:00 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
 - 2026-12-07 12:05:08 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
 - 2026-12-07 12:08:44 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 12:33:10 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 12:34:49 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 13:20:11 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
