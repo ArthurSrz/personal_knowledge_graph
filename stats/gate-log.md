@@ -415,3 +415,4 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-07 17:27:42 · `mcp` · upsert · **acceptée** · [[Signals (Clarifeye interface)]]
 - 2026-12-07 17:27:57 · `mcp` · upsert · **acceptée** · [[sibling menu items divided by different principles]]
 - 2026-12-07 17:29:02 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 17:34:05 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
