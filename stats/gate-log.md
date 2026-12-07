@@ -429,3 +429,8 @@ Décisions du garde-fou logique (`reason.py gate`) : acceptée, avertie, refusé
 - 2026-12-07 18:01:27 · `mcp` · upsert · **acceptée** · [[Meetings (Clarifeye interface)]]
 - 2026-12-07 18:01:34 · `mcp` · upsert · **acceptée** · [[Inbox (Clarifeye interface)]]
 - 2026-12-07 18:01:55 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 18:03:28 · `mcp` · upsert · **acceptée** · [[meeting]]
+- 2026-12-07 18:03:34 · `mcp` · upsert · **acceptée** · [[connector]]
+- 2026-12-07 18:03:47 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 18:06:20 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
+- 2026-12-07 18:07:51 · `e04b1b1e` · block · **acceptée (Stop)** · changeset depuis 8a28a8b
