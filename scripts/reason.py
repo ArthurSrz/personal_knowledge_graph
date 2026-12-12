@@ -191,13 +191,18 @@ def parse_targets(value):
 
 def load_notes(graph_dir, overlay=None):
     """overlay: {note name: text, or None to drop the note}, applied in memory."""
+    texts = {p.stem: p for p in graph_dir.glob("*.md")}
+    texts.update(overlay or {})
+    return parse_notes(texts)
+
+
+def parse_notes(texts):
+    """texts: {note name: text or Path, or None to drop}. Same output as load_notes,
+    usable on any in-memory state of the vault (e.g. a past git revision)."""
     notes = {}
     filenames = {}
     parse_errors = []
     unmapped_keys = set()
-
-    texts = {p.stem: p for p in graph_dir.glob("*.md")}
-    texts.update(overlay or {})
     for name in sorted(n for n, t in texts.items() if t is not None):
         text = texts[name]
         if isinstance(text, Path):
