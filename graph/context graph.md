@@ -1,1 +1,1 @@
-A [[context]] [[graph]] is a [[knowledge graph]] specifically designed 
+A [[context]] [[graph]] is a [[knowledge graph]] specifically designed to capture decision traces : the full [[context]], [[reasoning]] and causal relationships behind every significant decisions
