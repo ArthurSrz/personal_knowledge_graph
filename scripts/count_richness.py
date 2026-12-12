@@ -29,6 +29,20 @@ CHART_FILE = STATS_DIR / "chart.png"
 STATS_DIR.mkdir(exist_ok=True)
 
 
+def smart_ylim(values):
+    """Zoom the y-axis on the data range with padded, rounded margins (never from 0)."""
+    lo, hi = min(values), max(values)
+    data_range = hi - lo
+    margin = max(data_range, 0.1 * ((lo + hi) / 2)) * 0.5
+    raw_lo = lo - margin
+    raw_hi = hi + margin
+    span = raw_hi - raw_lo
+    step = 10 ** int(f"{span:.0e}".split("e")[-1])  # handles spans < 1 (e-01)
+    nice_lo = max(0, int(raw_lo / step) * step)
+    nice_hi = int(raw_hi / step + 1) * step
+    return nice_lo, nice_hi
+
+
 def count_words(text):
     """Count words in text, excluding YAML frontmatter."""
     # Remove YAML frontmatter (content between --- markers)
@@ -147,18 +161,6 @@ def plot_stats(data):
     dates = [datetime.strptime(d["date"], "%Y-%m-%d") for d in data]
     total_files = [d["total"] for d in data]
     links = [d["links"] for d in data]
-
-    def smart_ylim(values):
-        lo, hi = min(values), max(values)
-        data_range = hi - lo
-        margin = max(data_range, 0.1 * ((lo + hi) / 2)) * 0.5
-        raw_lo = lo - margin
-        raw_hi = hi + margin
-        span = raw_hi - raw_lo
-        step = 10 ** int(f"{span:.0e}".split("e+")[-1])
-        nice_lo = max(0, int(raw_lo / step) * step)
-        nice_hi = int(raw_hi / step + 1) * step
-        return nice_lo, nice_hi
 
     BG = '#0d1117'
     SURFACE = '#161b22'
