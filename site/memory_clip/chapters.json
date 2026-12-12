@@ -1,6 +1,24 @@
 [
  {
-  "time": 22.27,
+  "time": 13.2,
+  "date": "2025-02-23",
+  "notes": [],
+  "kind": "type",
+  "title": "Multicouche : monocouche → multicouche",
+  "lines": [],
+  "reading": "Deux mémoires sur les mêmes notes : les liens typés du frontmatter s'ajoutent aux associations du texte (Kivelä 2014).",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "part de la couche minoritaire",
+    "0,09",
+    "0,12"
+   ]
+  ]
+ },
+ {
+  "time": 31.07,
   "date": "2025-04-25",
   "notes": [
    "Retrieval Augmented Generation",
@@ -41,7 +59,43 @@
   "signal": "merge"
  },
  {
-  "time": 43.6,
+  "time": 40.27,
+  "date": "2025-04-25",
+  "notes": [],
+  "kind": "type",
+  "title": "Hypergraphe : surtout des paires → surtout n-aire",
+  "lines": [],
+  "reading": "Une note relie désormais plusieurs termes à la fois : le souvenir n'est plus une paire (Battiston 2020).",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "part des notes liant ≥ 3 termes",
+    "0,50",
+    "0,50"
+   ]
+  ]
+ },
+ {
+  "time": 58.4,
+  "date": "2026-04-28",
+  "notes": [],
+  "kind": "type",
+  "title": "Arbre / hiérarchie : arbre → polyhiérarchie (DAG)",
+  "lines": [],
+  "reading": "Des concepts prennent plusieurs parents : la taxonomie cesse d'être un arbre (Thagard 1992).",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "part des concepts à parent unique",
+    "0,95",
+    "0,95"
+   ]
+  ]
+ },
+ {
+  "time": 70.0,
   "date": "2026-06-11",
   "notes": [
    "Clause Classification Heuristic",
@@ -81,7 +135,7 @@
   "signal": "core_shift"
  },
  {
-  "time": 58.0,
+  "time": 84.4,
   "date": "2026-06-26",
   "notes": [
    "AI",
@@ -120,7 +174,7 @@
   "signal": "spectral"
  },
  {
-  "time": 67.2,
+  "time": 93.6,
   "date": "2026-06-28",
   "notes": [
    "excel",
@@ -161,7 +215,25 @@
   "signal": "merge"
  },
  {
-  "time": 81.87,
+  "time": 106.53,
+  "date": "2026-07-16",
+  "notes": [],
+  "kind": "type",
+  "title": "Sans échelle : degrés homogènes → hubs (queue lourde)",
+  "lines": [],
+  "reading": "Quelques notes captent les nouveaux liens : attachement préférentiel aux schémas (Barabási et Albert 1999).",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "degré max / degré moyen",
+    "8,31",
+    "13,52"
+   ]
+  ]
+ },
+ {
+  "time": 117.07,
   "date": "2026-07-25",
   "notes": [
    "ML models",
@@ -201,7 +273,7 @@
   "signal": "core_shift"
  },
  {
-  "time": 90.93,
+  "time": 126.13,
   "date": "2026-07-25",
   "notes": [
    "Data",
@@ -242,7 +314,25 @@
   "signal": "merge"
  },
  {
-  "time": 107.47,
+  "time": 137.73,
+  "date": "2026-08-10",
+  "notes": [],
+  "kind": "type",
+  "title": "Hypergraphe : surtout n-aire → surtout des paires",
+  "lines": [],
+  "reading": "La majorité des notes reliées ne lie plus que deux termes : la mémoire redevient surtout une somme de paires.",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "part des notes liant ≥ 3 termes",
+    "0,55",
+    "0,42"
+   ]
+  ]
+ },
+ {
+  "time": 151.47,
   "date": "2026-11-16",
   "notes": [
    "Data leakage",
@@ -282,7 +372,7 @@
   "signal": "merge"
  },
  {
-  "time": 122.67,
+  "time": 166.67,
   "date": "2026-11-22",
   "notes": [
    "continuant",
@@ -322,7 +412,7 @@
   "signal": "core_shift"
  },
  {
-  "time": 132.27,
+  "time": 176.27,
   "date": "2026-11-22",
   "notes": [
    "machine learning",
@@ -333,7 +423,8 @@
   ],
   "lines": [
    "Cœur : de 13 notes (7-cœur) à 49 notes (4-cœur) · entrent : Decision tree, Process, Embeddings… · sortent : continuant, generically dependent continuant, Programming language…",
-   "Communautés : 5 communautés fusionnent autour de « Process » (77 notes) ; la communauté de « continuant » se scinde en 10."
+   "Communautés : 5 communautés fusionnent autour de « Process » (77 notes) ; la communauté de « continuant » se scinde en 10.",
+   "Changement de type : hypergraphe, de « surtout des paires » à « surtout n-aire »."
   ],
   "reading": "Les chemins entre concepts se déplacent : d'autres notes deviennent des ponts.",
   "before_after": [
@@ -360,5 +451,23 @@
   ],
   "incident": false,
   "signal": "centrality_shift"
+ },
+ {
+  "time": 186.8,
+  "date": "2026-11-26",
+  "notes": [],
+  "kind": "type",
+  "title": "Sans échelle : hubs (queue lourde) → degrés homogènes",
+  "lines": [],
+  "reading": "Les hubs se dissolvent : plus aucune note ne domine les autres par son nombre de liens.",
+  "incident": false,
+  "signal": "type",
+  "before_after": [
+   [
+    "degré max / degré moyen",
+    "10,08",
+    "9,94"
+   ]
+  ]
  }
 ]

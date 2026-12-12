@@ -36,6 +36,16 @@ INTRO, OUTRO = 12.0, 7.0     # title card, then the reading key
 PER_STATE = 4 / FPS          # base speed: 4 frames per git state
 HOLD, DIVE = 7.0, 0.9        # stop on an event (long enough to read the card), camera move in/out
 N_HOLDS = 9                  # the strongest accommodations get a full stop
+TYPES_JSON = VAULT / "stats" / "graph_types.json"   # from scripts/graph_types.py
+SHOWN_TYPES = ["tree", "typed", "hyper", "multilayer", "giant", "smallworld", "scalefree", "modular", "core"]
+TYPE_READING = {
+    ("multilayer", 1): "Deux mémoires sur les mêmes notes : les liens typés du frontmatter s'ajoutent aux associations du texte (Kivelä 2014).",
+    ("hyper", 1): "Une note relie désormais plusieurs termes à la fois : le souvenir n'est plus une paire (Battiston 2020).",
+    ("hyper", 0): "La majorité des notes reliées ne lie plus que deux termes : la mémoire redevient surtout une somme de paires.",
+    ("tree", 0): "Des concepts prennent plusieurs parents : la taxonomie cesse d'être un arbre (Thagard 1992).",
+    ("scalefree", 1): "Quelques notes captent les nouveaux liens : attachement préférentiel aux schémas (Barabási et Albert 1999).",
+    ("scalefree", 0): "Les hubs se dissolvent : plus aucune note ne domine les autres par son nombre de liens.",
+}
 
 
 def ease(x):
@@ -87,6 +97,25 @@ class Film:
             self.comm[k] = cur
         self.born = np.array([v[3][0][0] for v in self.N])
         self.idx = {v[0]: i for i, v in enumerate(self.N)}
+        gt = json.loads(TYPES_JSON.read_text())
+        assert len(gt["rows"]) == S, "run scripts/graph_types.py on the same history as film.json"
+        self.types = {t[0]: t for t in gt["types"]}          # key -> (key, label, indicator, threshold, low, high)
+        self.rows = gt["rows"]
+        self.type_changes = {}                               # state -> [transition]
+        for tr in gt["transitions"]:
+            if tr["type"] in SHOWN_TYPES:
+                self.type_changes.setdefault(tr["i"], []).append(tr)
+
+    def type_explain(self, k):
+        """Card data for a change of graph type at state k."""
+        trs = self.type_changes[k]
+        tr = trs[0]
+        key, label, what, thr, low, high = self.types[tr["type"]]
+        to = 1 if tr["to"] == high else 0
+        fmt = lambda v: f"{v:.2f}".replace(".", ",")
+        return {"label": label, "from": tr["from"], "to": tr["to"], "what": what, "threshold": thr,
+                "before": fmt(tr["before"]), "after": fmt(tr["after"]),
+                "reading": TYPE_READING.get((tr["type"], to), "")}
 
     def graph_at(self, k):
         import networkx as nx
@@ -193,6 +222,8 @@ class Film:
                              "le dossier a été vidé par une synchronisation, puis restauré neuf minutes plus tard.")]
             out["reading"] = ("Structurellement, c'est le plus grand changement de l'histoire du vault. "
                               "Mais rien n'a été appris : la surprise ne suffit pas, il faut un critère de réalité.")
+        for tr in self.type_changes.get(k, []):
+            out["lines"].append(("type", f"Changement de type : {tr['label'].lower()}, de « {tr['from']} » à « {tr['to']} »."))
         return out
 
     def holds(self):
@@ -207,7 +238,9 @@ class Script:
 
     def __init__(self, film):
         self.film = film
-        self.hold_states = film.holds()
+        self.event_holds = film.holds()
+        self.type_holds = [k for k in film.type_changes if k not in self.event_holds]
+        self.hold_states = sorted(self.event_holds + self.type_holds)
         segs, t0, k0 = [], INTRO, 0
         for k in self.hold_states + [film.S - 1]:
             run = (k - k0) * PER_STATE
@@ -245,7 +278,8 @@ class Renderer:
         self.stage = (W * 0.5, H * 0.47, min(W, H) * 0.43)  # cx, cy, scale
         mods = np.array([fr["st"]["modularity"] for fr in film.F])
         gias = np.array([fr["st"]["giant_fraction"] for fr in film.F])
-        self.expl = {k: film.explain(k) for k in script.hold_states}
+        self.expl = {k: film.explain(k) for k in script.event_holds}
+        self.texpl = {k: film.type_explain(k) for k in script.type_holds}
         self.curves = [(mods - mods.min()) / (np.ptp(mods) or 1), (gias - gias.min()) / (np.ptp(gias) or 1)]
 
     # -- helpers ----------------------------------------------------------
@@ -269,7 +303,7 @@ class Renderer:
             ids = [self.f.idx[n] for n in names if n in self.f.idx]
             if ids:
                 fx, fy = self.f.xy[ids].mean(axis=0)
-            zoom = drift * (1 + 1.1 * cue["dive"])
+            zoom = drift * (1 + (1.1 if ids else 0.15) * cue["dive"])   # no focus notes: stay wide
             fx, fy = fx * cue["dive"], fy * cue["dive"]
         if cue["phase"] == "intro":
             zoom = 0.85 + 0.15 * ease(cue["p"])
@@ -304,7 +338,7 @@ class Renderer:
         P = np.array([proj(x, y) for x, y in f.xy])
         focus = set()
         if cue["event"] is not None:
-            ex = self.expl[cue["event"]]
+            ex = self.expl.get(cue["event"], {"lit": set(), "out": set()})   # a type stop lights no note
             focus = {f.idx[n] for n in f.F[cue["event"]].get("notes", [])[:5] if n in f.idx} | ex["lit"] | ex["out"]
         dim = 1 - 0.6 * cue["dive"] if focus else 1.0
 
@@ -349,7 +383,7 @@ class Renderer:
                 c.stroke()
 
         if cue["event"] is not None:                      # notes leaving the core: red ring
-            for i in self.expl[cue["event"]]["out"]:
+            for i in ex["out"]:
                 x, y = P[i]
                 c.arc(x, y, rad[i] + 6, 0, 2 * math.pi)
                 c.set_source_rgba(*RED, cue["dive"])
@@ -398,6 +432,23 @@ class Renderer:
             self.text(val, W - 64, y, 34, alpha=hud_a, anchor="r", bold=True)
             self.text(label, W - 64, y + 24, 17, (0.55, 0.55, 0.55), hud_a, SANS, anchor="r")
             y += 76
+        # graph-type profile, right column: one line per type, gold when above its threshold
+        row = f.rows[k]
+        y = 420
+        self.text("TYPE DE GRAPHE", W - 64, y, 14, (0.5, 0.5, 0.5), hud_a, SANS, anchor="r")
+        for key in SHOWN_TYPES:
+            _, label, _, _, low, high = f.types[key]
+            on = bool(row["regime"][key])
+            since = min((k - i for i, trs in f.type_changes.items() if i <= k and any(tr["type"] == key for tr in trs)),
+                        default=99)
+            flash = max(0.0, 1 - since / 12)                 # a change stays lit for a dozen states
+            rgb = tuple(a_ + (b_ - a_) * flash for a_, b_ in zip(AMBER if on else (0.55, 0.55, 0.55), RED))
+            y += 30
+            self.text((high if on else low), W - 84, y, 19, rgb, hud_a, SANS, bold=on or flash > 0, anchor="r")
+            c.new_path()
+            c.arc(W - 68, y - 6, 4, 0, 2 * math.pi)
+            c.set_source_rgba(*rgb, hud_a)
+            c.fill() if on else (c.set_line_width(1.2), c.stroke())
         # timeline, on a fade so the zoomed graph passes under it
         g = cairo.LinearGradient(0, H - 190, 0, H)
         g.add_color_stop_rgba(0, 0, 0, 0, 0)
@@ -425,16 +476,19 @@ class Renderer:
                     c.close_path(); c.set_source_rgba(*RED, hud_a * (0.45 if i > t else 1)); c.fill()
                 else:
                     c.arc(x, yb + 5, 2.5, 0, 2 * math.pi); c.set_source_rgba(*GREEN, hud_a * (0.45 if i > t else 1)); c.fill()
+        for i in f.type_changes:                             # gold tick: the graph changes type
+            c.rectangle(xs(i) - 1, yb - 14, 2, 10)
+            c.set_source_rgba(*AMBER, hud_a * (0.45 if i > t else 1)); c.fill()
         c.rectangle(x0, yb + 18, (x1 - x0) * t / (f.S - 1), 3)
         c.set_source_rgba(*AMBER, hud_a); c.fill()
         # event card
         if cue["phase"] == "hold":
-            self.event_card(cue)
+            self.event_card(cue) if cue["event"] in self.expl else self.type_card(cue)
         elif cue["phase"] == "run":
             # brief tag on non-held events as the playhead passes them
             for i in range(max(0, k - 6), k + 1):
                 fr = f.F[i]
-                if fr.get("ev") and i not in self.s.hold_states:
+                if fr.get("ev") and i not in self.s.event_holds:
                     a = max(0.0, 1 - (t - i) / 6)
                     col = RED if fr["ev"] == "accommodation" else GREEN
                     zs = {s_: v for s_, v in fr["z"].items() if s_ != "growth"}
@@ -446,7 +500,9 @@ class Renderer:
             asm = sum(1 for fr in f.F if fr.get("ev") == "assimilation")
             self.text(f"{f.S} états · {acc + asm} changements notoires", W / 2, H * 0.42, 64, alpha=a, anchor="c")
             self.text(f"{acc} accommodations · {asm} assimilations", W / 2, H * 0.42 + 62, 34, (0.75, 0.75, 0.75), a, anchor="c")
-            self.text("Le reste a été stocké. Ceci a été mémorisé.", W / 2, H * 0.42 + 130, 30, AMBER, a, anchor="c")
+            self.text(f"{sum(len(v) for v in f.type_changes.values())} changements de type de graphe",
+                      W / 2, H * 0.42 + 108, 30, (0.75, 0.75, 0.75), a, anchor="c")
+            self.text("Le reste a été stocké. Ceci a été mémorisé.", W / 2, H * 0.42 + 172, 30, AMBER, a, anchor="c")
 
 
 def wrap(ctx, text, size, width, font=SANS):
@@ -515,7 +571,7 @@ def _event_card(self, cue):
 def _key_card(self, ts):
     """Second intro card (7 s): how to read the film."""
     a = ease(ts / 0.8) * (1 - ease((ts - 6.2) / 0.8))
-    cx, y = W / 2, H * 0.24
+    cx, y = W / 2, H * 0.2
     self.text("Comment lire ce film", cx, y, 60, alpha=a, anchor="c")
     items = [
         ((0.95, 0.95, 0.95), "Chaque image est un état du graphe : un commit git du vault."),
@@ -524,13 +580,56 @@ def _key_card(self, ts):
         (RED, "    communautés redécoupées, cœur du graphe qui change)."),
         (GREEN, "Point vert, assimilation : seuls les chemins bougent, dans un schéma qui tient."),
         (AMBER, "Cercle doré : note née à ce commit.   Lien cyan : relation typée de l'ontologie."),
+        (AMBER, "Trait doré sur la frise : le graphe change de type (arbre, hypergraphe, hubs…)."),
     ]
     for i, (rgb, txt) in enumerate(items):
         y += 62
         self.text(txt, cx, y, 30, rgb, a * ease((ts - 0.5 - 0.5 * i) / 0.6), SERIF, anchor="c")
 
 
+def _type_card(self, cue):
+    """Left panel during a stop on a change of graph type: from -> to, the indicator, a reading."""
+    c = self.ctx
+    ex = self.texpl[cue["event"]]
+    u = cue["p"] * (HOLD + 2 * DIVE)
+    step = lambda i: ease((u - 0.6 - 0.9 * i) / 0.5)
+    out = ease(1 - (u - HOLD - DIVE) / DIVE) if u > HOLD + DIVE else 1.0
+    x, y0, wd = 64, 205, 700
+    reading = wrap(c, ex["reading"], 24, wd - 60, SERIF)
+    hgt = 330 + 34 * len(reading)
+    c.rectangle(x, y0, wd, hgt); c.set_source_rgba(0, 0, 0, 0.8 * step(-1) * out); c.fill()
+    c.rectangle(x, y0, 4, hgt); c.set_source_rgba(*AMBER, step(-1) * out); c.fill()
+    y = y0 + 54
+    self.text("Changement de type", x + 28, y, 44, AMBER, step(-1) * out, bold=True)
+    y += 40
+    self.text(ex["label"], x + 28, y, 24, alpha=step(0) * out)
+    y += 62
+    al = step(1) * out
+    w = self.text(ex["from"], x + 28, y, 30, (0.7, 0.7, 0.7), al, bold=True)
+    ax = x + 28 + w + 18
+    c.set_source_rgba(0.6, 0.6, 0.6, al); c.set_line_width(2.5)
+    c.move_to(ax, y - 10); c.line_to(ax + 36, y - 10); c.stroke()
+    c.move_to(ax + 26, y - 18); c.line_to(ax + 37, y - 10); c.line_to(ax + 26, y - 2); c.stroke()
+    y += 46
+    self.text(ex["to"], x + 28, y, 38, AMBER, step(1.6) * out, bold=True)
+    y += 52
+    al = step(2.4) * out
+    self.text(f"{ex['what']} (seuil {ex['threshold']:g})".replace(".", ","), x + 28, y, 19, (0.6, 0.6, 0.6), al, SANS)
+    y += 34
+    w = self.text(ex["before"], x + 28, y, 24, (0.7, 0.7, 0.7), al, bold=True)
+    ax = x + 28 + w + 14
+    c.set_source_rgba(0.6, 0.6, 0.6, al); c.set_line_width(2)
+    c.move_to(ax, y - 8); c.line_to(ax + 28, y - 8); c.stroke()
+    c.move_to(ax + 20, y - 14); c.line_to(ax + 29, y - 8); c.line_to(ax + 20, y - 2); c.stroke()
+    self.text(ex["after"], ax + 44, y, 24, AMBER, al, bold=True)
+    y += 16
+    for i, l in enumerate(reading):
+        y += 34
+        self.text(l, x + 28, y, 24, AMBER, step(3.4 + 0.3 * i) * out)
+
+
 Renderer.event_card = _event_card
+Renderer.type_card = _type_card
 Renderer.key_card = _key_card
 
 
@@ -551,6 +650,13 @@ def main():
     for kind, s0, s1, k0, k1 in script.segs:
         if kind == "hold":
             fr = film.F[k0]
+            if k0 in r.texpl:
+                ex = r.texpl[k0]
+                chapters.append({"time": round(s0, 2), "date": fr["d"][:10], "notes": [], "kind": "type",
+                                 "title": f"{ex['label']} : {ex['from']} → {ex['to']}", "lines": [],
+                                 "reading": ex["reading"], "incident": False, "signal": "type",
+                                 "before_after": [[ex["what"], ex["before"], ex["after"]]]})
+                continue
             ex = r.expl[k0]
             chapters.append({"time": round(s0, 2), "date": fr["d"][:10], "notes": fr.get("notes", [])[:5],
                              "lines": [t for _, t in ex["lines"]], "reading": ex["reading"],

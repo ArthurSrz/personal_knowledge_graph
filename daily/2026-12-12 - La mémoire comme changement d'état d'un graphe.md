@@ -52,6 +52,30 @@ Chaque type ou propriété de graphe correspond à une manière de tenir une con
 | [[centrality\|Centralité]] d'intermédiarité | les concepts-ponts entre domaines, ceux par lesquels passe l'analogie | Freeman 1977 |
 | Densification | un domaine qui mûrit gagne plus de liens que de nœuds, et son diamètre rétrécit | Leskovec, Kleinberg & Faloutsos 2005 |
 
+## 3 bis. Ces types, mesurés sur le vault au fil des commits
+
+Chaque ligne du tableau reçoit un indicateur et un seuil conventionnel ; un changement de régime doit tenir cinq états de suite pour compter. Calcul : `scripts/graph_types.py`, détail dans `stats/graph_types.md`.
+
+![[graph_types.png]]
+
+**Ce qui n'a jamais changé** (410 états, du 14/01/2025 au 12/12/2026) : le vault a toujours été un *continent* (70 % puis 97 % des notes reliées dans la composante géante), un *petit monde* (σ de 7 à 24), *modulaire* (Q de 0,85 à 0,64) et doté d'un *cœur* (k de 3 à 5). Ce sont les invariants de cette mémoire. Il n'a jamais été biparti (0,91 puis 0,70).
+
+**Les changements de type :**
+
+| date | [[commit]] | de | vers | indicateur |
+|---|---|---|---|---|
+| 23/02/2025 | `f4149a2d42` | monocouche | multicouche | couche typée : 9 % → 12 % des liens |
+| 25/04/2025 | `2bd199f4c2` | surtout des paires | surtout n-aire (hypergraphe) | notes liant ≥ 3 termes : passe 50 % |
+| 28/04/2026 | `f76369337d` | arbre | polyhiérarchie (DAG) | concepts à parent unique : passe sous 95 % |
+| 16/07/2026 | `543353a54f` | degrés homogènes | hubs (queue lourde) | degré max / moyen : 8,3 → 13,5 |
+| 10/08/2026 | `52b02ab8a3` | surtout n-aire | surtout des paires | 55 % → 42 % |
+| 22/11/2026 | `e15e679eec` | surtout des paires | surtout n-aire | 42 % → 77 % (migration PR #13) |
+| 26/11/2026 | `9ff652e5f3` | hubs | degrés homogènes | 10,1 → 9,9 |
+
+Lecture : la mémoire a d'abord gagné une seconde couche, puis ses notes ont cessé d'être des paires (le même jour que la fusion des îlots, section 7). Un an plus tard la taxonomie a cessé d'être un arbre : des concepts ont pris plusieurs parents. La migration de novembre 2026 a fait deux choses à la fois : elle a presque amené les liens typés à parité (49 %, seuil de 50 % non franchi) et elle a dissous les hubs apparus en juillet.
+
+Trois lignes sont à lire avec prudence. *Temporel* mesure le rythme des commits, pas le graphe. *Intermédiarité* ne franchit son seuil que onze jours (30/07 au 10/08/2026). *Densification* est instable : l'exposant local diverge dès que le nombre de notes bouge peu, ses bascules ne sont pas fiables.
+
 # 4. Mesurer un changement d'état
 
 Si un état de mémoire est un ensemble d'invariants structurels, un changement d'état se mesure comme une [[distance]] entre deux graphes. Les mesures existent :

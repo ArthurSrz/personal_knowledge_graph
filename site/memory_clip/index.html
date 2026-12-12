@@ -35,7 +35,7 @@ li em{display:block;color:var(--new);font-size:17px;margin-top:6px}
 <body>
 <div class="band"><main>
  <h1>La mémoire du graphe</h1>
- <p>410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. 41 transitions ont changé sa structure de façon surprenante : 30 accommodations, 11 assimilations. Le film s'arrête sur les neuf plus fortes et explique, pour chacune, ce qui a bougé : îlots qui fusionnent, notes qui entrent ou sortent du cœur, communautés redécoupées.</p>
+ <p>410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. 41 transitions ont changé sa structure de façon surprenante : 30 accommodations, 11 assimilations. Le film s'arrête sur les neuf plus fortes et explique, pour chacune, ce qui a bougé : îlots qui fusionnent, notes qui entrent ou sortent du cœur, communautés redécoupées. Il s'arrête aussi chaque fois que le graphe change de type : il devient multicouche, cesse d'être un arbre, gagne puis perd ses hubs. Le bandeau de droite donne son profil à chaque instant.</p>
  <video id="v" src="clip.mp4" controls playsinline muted preload="metadata"></video>
  <h2>Les arrêts sur image, expliqués</h2>
  <ol id="ch"></ol>
@@ -50,7 +50,7 @@ const v = document.getElementById('v'), ol = document.getElementById('ch');
 fetch('chapters.json').then(r => r.json()).then(ch => {
   ol.innerHTML = ch.map(c => {
     const [y, m, d] = c.date.split('-').map(Number);
-    const head = c.incident ? 'faux souvenir' : esc(SIG[c.signal] || c.signal);
+    const head = c.incident ? 'faux souvenir' : c.kind === 'type' ? 'changement de type · ' + esc(c.title) : esc(SIG[c.signal] || c.signal);
     const ba = (c.before_after || []).map(([l, a, b]) => `<span>${esc(l)}</span><span>${esc(a)} → <b>${esc(b)}</b></span>`).join('');
     return `<li><button type="button" class="${c.incident ? 'inc' : ''}" data-t="${+c.time}"><b>${d} ${M[m - 1]} ${y} · ${head}</b>`
       + `<ul>${(c.lines || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="ba">${ba}</div>`
