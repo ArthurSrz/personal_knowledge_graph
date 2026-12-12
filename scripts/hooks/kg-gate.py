@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-VAULT = Path(os.environ.get("KG_VAULT", "/Users/asarazin/Documents/pkg"))
+VAULT = Path(os.environ.get("KG_VAULT", Path(__file__).resolve().parents[2]))
 MODE = os.environ.get("KG_GATE", "warn")
 
 
