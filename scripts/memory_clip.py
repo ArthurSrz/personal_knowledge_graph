@@ -294,6 +294,14 @@ class Renderer:
         c.show_text(s)
         return w
 
+    def scrim(self, y0, y1, alpha):
+        """Dark band behind a title so the graph never shows through the letters."""
+        c = self.ctx
+        g = cairo.LinearGradient(0, y0, 0, y1)
+        for stop, a_ in ((0, 0), (0.22, alpha), (0.78, alpha), (1, 0)):
+            g.add_color_stop_rgba(stop, 0, 0, 0, a_)
+        c.new_path(); c.rectangle(0, y0, W, y1 - y0); c.set_source(g); c.fill()
+
     def camera(self, cue):
         cx, cy, sc = self.stage
         drift = 1.0 + 0.05 * (cue["t"] / max(1, self.f.S - 1))   # slow push-in over the whole history
@@ -413,6 +421,7 @@ class Renderer:
                 self.key_card(ts - 5.0)
                 return
             a = ease(ts / 1.2) * (1 - ease((ts - 4.2) / 0.8))
+            self.scrim(H * 0.44 - 150, H * 0.44 + 190, 0.9 * a)
             self.text("La mémoire du graphe", W / 2, H * 0.44, 92, alpha=a, anchor="c")
             self.text("Une donnée devient mémoire quand elle change l'état du tout.", W / 2, H * 0.44 + 70, 34,
                       (0.7, 0.7, 0.7), a, anchor="c")
@@ -498,6 +507,7 @@ class Renderer:
             a = ease((cue["p"] - 0.2) * 2.5)
             acc = sum(1 for fr in f.F if fr.get("ev") == "accommodation")
             asm = sum(1 for fr in f.F if fr.get("ev") == "assimilation")
+            self.scrim(H * 0.42 - 150, H * 0.42 + 320, 0.92 * a)
             self.text(f"{f.S} états · {acc + asm} changements notoires", W / 2, H * 0.42, 64, alpha=a, anchor="c")
             self.text(f"{acc} accommodations · {asm} assimilations", W / 2, H * 0.42 + 62, 34, (0.75, 0.75, 0.75), a, anchor="c")
             self.text(f"{sum(len(v) for v in f.type_changes.values())} changements de type de graphe",

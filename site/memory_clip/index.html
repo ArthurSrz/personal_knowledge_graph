@@ -4,60 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La mémoire du graphe</title>
-<meta name="claude:search" content="Un clip vidéo qui rejoue la construction d'un graphe de connaissances personnel, commit après commit, et plonge sur chaque grande réorganisation de sa structure. On regarde le film, on saute d'un arrêt à l'autre par les chapitres, ou on ouvre l'explorateur pour avancer état par état. Fond noir, nœuds colorés par communauté, cartons en serif. Proche d'un time-lapse de réseau ou d'une visualisation de données animée.">
+<meta name="claude:search" content="Un clip vidéo qui rejoue la construction d'un graphe de connaissances personnel, commit après commit, et s'arrête sur chaque grande réorganisation et chaque changement de type de graphe. Sous la vidéo, une frise cliquable situe les quinze arrêts ; un panneau explique l'arrêt en cours ; on passe d'un arrêt à l'autre, on filtre, on ralentit. Fond noir, nœuds colorés, titres en serif. Proche d'un time-lapse de réseau avec chapitres.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--mute:#9a9a9a;--line:#262626;--acc:#ff6b6b;--new:#feca57}
+/* layout: video + frise on the left, "en ce moment" panel on the right, list of stops below. One dark world, as in the clip. */
+:root{color-scheme:dark;--bg:#000;--panel:#0e0e10;--ink:#f2f2f2;--mute:#a3a3a8;--line:#2a2a2e;
+ --acc:#ff6b6b;   /* accommodation: same red as the diamonds in the clip */
+ --type:#feca57;  /* change of graph type: same gold as the ticks in the clip */
+ --false:#8a8a90; /* faux souvenir */
+ --display:'Cormorant Garamond',Georgia,serif;--body:system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-main{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 6px;font-weight:700}
-p{margin:0;color:var(--mute);max-width:70ch}
-video{display:block;width:100%;aspect-ratio:16/9;background:#000;margin-top:22px;border:1px solid var(--line)}
-h2{font-size:26px;margin:28px 0 10px}
-ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
-li button{width:100%;min-height:44px;text-align:left;font:inherit;color:var(--ink);background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:10px 14px;cursor:pointer}
-li button:hover{border-color:var(--ink);border-left-color:var(--acc)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--new);outline-offset:2px}
-li b{display:block;font-size:19px}
-li span{color:var(--mute);font-size:16px}
-li button.inc{border-left-color:#777}
-li ul{list-style:none;padding:0;margin:8px 0 0;font:15px/1.45 system-ui,sans-serif;color:#d8d8d8}
-li ul li{margin:0 0 4px}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0;font:15px system-ui,sans-serif;color:var(--mute)}
-.ba b{color:var(--new);font-weight:600;font-size:15px;display:inline}
-li em{display:block;color:var(--new);font-size:17px;margin-top:6px}
-.more{margin-top:26px;font-size:19px}
-.more a{color:var(--new)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+main{max-width:1320px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px);display:grid;gap:22px}
+h1{font:700 clamp(32px,4.2vw,50px)/1.05 var(--display);margin:0;text-wrap:balance}
+h2{font:700 24px/1.2 var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--mute);max-width:68ch;margin-top:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--type);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}
+
+/* legend: what the marks mean, before anything is clicked */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0;color:var(--mute);font-size:15px}
+.legend li{display:flex;align-items:center;gap:8px}
+.mk{flex:none;display:inline-block;width:11px;height:11px}
+.mk.acc{background:var(--acc);transform:rotate(45deg)}
+.mk.type{background:var(--type);width:4px;height:14px}
+.mk.false{background:var(--false);transform:rotate(45deg)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:1000px){.stage{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+
+/* frise: same width as the video, so a mark's position is its moment in the film */
+.frise{position:relative;height:44px;margin-top:8px;border:1px solid var(--line);background:var(--panel);border-radius:4px;cursor:pointer}
+.frise .done{position:absolute;inset:0 auto 0 0;width:0;background:#ffffff14;border-right:2px solid var(--ink);pointer-events:none}
+.frise button{position:absolute;top:0;height:100%;width:26px;margin-left:-13px;padding:0;border:0;background:none;display:grid;place-items:center}
+.frise button:hover .mk,.frise button.on .mk{box-shadow:0 0 0 3px #000,0 0 0 5px var(--ink)}
+.frise button.on .mk{scale:1.25}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{min-height:44px;padding:8px 16px;background:var(--panel);border:1px solid #55555c;border-radius:6px}
+.btn:hover:not(:disabled){border-color:var(--ink);background:#1a1a1e}
+.speed{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--mute);font-size:15px}
+.speed button{min-height:44px;min-width:52px;background:var(--panel);border:1px solid #55555c;border-radius:6px}
+.speed button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+
+/* panel: what the film is showing right now */
+.now{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:18px 20px;display:grid;gap:12px}
+.now[data-kind="acc"]{border-left-color:var(--acc)}
+.now[data-kind="type"]{border-left-color:var(--type)}
+.now[data-kind="false"]{border-left-color:var(--false)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.now h2{font-size:28px}
+.now ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#dcdce0;font-size:15px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ba b{color:var(--type);font-weight:600}
+.reading{font:500 20px/1.35 var(--display);color:var(--type)}
+.hint{color:var(--mute);font-size:15px}
+
+/* list of stops */
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.filter{display:flex;flex-wrap:wrap;gap:6px}
+.filter button{min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid #55555c;border-radius:999px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px}
+.stop{width:100%;min-height:56px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;
+ background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.stop:hover{border-color:var(--ink)}
+.stop.on{border-color:var(--ink);background:#1c1c20}
+.stop .t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;white-space:nowrap}
+.stop .t::before{content:"▶ ";font-size:11px;color:var(--ink)}
+.stop b{display:block;font-weight:600}
+.stop small{color:var(--mute);font-size:14px}
+.more a{color:var(--type)}
+.more{color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.frise .mk,.stop,.btn{transition:scale .15s,border-color .15s,background .15s}}
 </style>
 </head>
 <body>
-<div class="band"><main>
- <h1>La mémoire du graphe</h1>
- <p>410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. 41 transitions ont changé sa structure de façon surprenante : 30 accommodations, 11 assimilations. Le film s'arrête sur les neuf plus fortes et explique, pour chacune, ce qui a bougé : îlots qui fusionnent, notes qui entrent ou sortent du cœur, communautés redécoupées. Il s'arrête aussi chaque fois que le graphe change de type : il devient multicouche, cesse d'être un arbre, gagne puis perd ses hubs. Le bandeau de droite donne son profil à chaque instant.</p>
- <video id="v" src="clip.mp4" controls playsinline muted preload="metadata"></video>
- <h2>Les arrêts sur image, expliqués</h2>
- <ol id="ch"></ol>
+<main>
+ <header>
+  <h1>La mémoire du graphe</h1>
+  <p class="lead">Le film rejoue 410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. Il s'arrête quinze fois : quand la structure se réorganise, et quand le graphe change de type.</p>
+ </header>
+
+ <ul class="legend" aria-label="Légende">
+  <li><span class="mk acc"></span>Accommodation : la structure se réorganise</li>
+  <li><span class="mk type"></span>Changement de type de graphe</li>
+  <li><span class="mk false"></span>Faux souvenir : un incident, rien n'a été appris</li>
+ </ul>
+
+ <section class="stage" aria-label="Le film">
+  <div>
+   <video id="v" src="clip.mp4" controls playsinline muted preload="metadata"></video>
+   <div class="frise" id="frise" role="group" aria-label="Frise des arrêts : cliquer pour s'y rendre"><div class="done" id="done"></div></div>
+   <div class="controls">
+    <button class="btn" id="prev" type="button">← Arrêt précédent</button>
+    <button class="btn" id="next" type="button">Arrêt suivant →</button>
+    <div class="speed" role="group" aria-label="Vitesse de lecture">Vitesse
+     <button type="button" data-rate="0.5" aria-pressed="false">0,5×</button>
+     <button type="button" data-rate="1" aria-pressed="true">1×</button>
+     <button type="button" data-rate="2" aria-pressed="false">2×</button>
+    </div>
+   </div>
+  </div>
+  <aside class="now" id="now" aria-live="polite">
+   <span class="eyebrow">En ce moment dans le film</span>
+   <h2>Ouverture</h2>
+   <p class="hint">Lancez la vidéo, ou cliquez un repère de la frise pour aller droit à un arrêt.</p>
+  </aside>
+ </section>
+
+ <section style="display:grid;gap:14px">
+  <div class="head">
+   <h2>Les quinze arrêts</h2>
+   <div class="filter" id="filter" role="group" aria-label="Filtrer les arrêts">
+    <button type="button" data-f="all" aria-pressed="true">Tous</button>
+    <button type="button" data-f="acc" aria-pressed="false">Accommodations</button>
+    <button type="button" data-f="type" aria-pressed="false">Changements de type</button>
+   </div>
+  </div>
+  <ol id="ch"><li class="hint">Chargement des arrêts…</li></ol>
+ </section>
+
  <p class="more"><a href="explorer.html">Ouvrir l'explorateur</a> pour avancer état par état et cliquer les notes.</p>
-</main></div>
+</main>
 <script>
 {
-const SIG = {merge:'des îlots fusionnent', partition_shift:'les communautés se redécoupent', core_shift:'le cœur du graphe change', spectral:'la forme globale change', centrality_shift:'les ponts se déplacent'};
+const SIG = {merge:'Des îlots fusionnent', partition_shift:'Les communautés se redécoupent', core_shift:'Le cœur du graphe change', spectral:'La forme globale change', centrality_shift:'Les ponts se déplacent'};
+const KIND = {acc:'Accommodation', type:'Changement de type', false:'Faux souvenir'};
 const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+const STOP = 8.8;   // seconds the film stays on a stop
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const v = document.getElementById('v'), ol = document.getElementById('ch');
-fetch('chapters.json').then(r => r.json()).then(ch => {
-  ol.innerHTML = ch.map(c => {
-    const [y, m, d] = c.date.split('-').map(Number);
-    const head = c.incident ? 'faux souvenir' : c.kind === 'type' ? 'changement de type · ' + esc(c.title) : esc(SIG[c.signal] || c.signal);
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const $ = id => document.getElementById(id);
+const v = $('v'), ol = $('ch'), frise = $('frise'), now = $('now');
+let ch = [], cur = -2, filter = 'all';
+
+const goTo = i => { v.currentTime = ch[i].time + 0.05; v.play().catch(() => {}); };
+const index = () => { let i = -1; ch.forEach((c, j) => { if (v.currentTime >= c.time) i = j; }); return i; };   // last stop reached
+
+function panel(i, inside) {
+  const c = ch[i], nxt = ch[i + 1];
+  if (c && inside) {
+    now.dataset.kind = c.kind;
     const ba = (c.before_after || []).map(([l, a, b]) => `<span>${esc(l)}</span><span>${esc(a)} → <b>${esc(b)}</b></span>`).join('');
-    return `<li><button type="button" class="${c.incident ? 'inc' : ''}" data-t="${+c.time}"><b>${d} ${M[m - 1]} ${y} · ${head}</b>`
-      + `<ul>${(c.lines || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="ba">${ba}</div>`
-      + (c.reading ? `<em>${esc(c.reading)}</em>` : '') + `</button></li>`;
-  }).join('');
-}).catch(() => { ol.innerHTML = '<li><span>Chapitres indisponibles.</span></li>'; });
-ol.onclick = e => { const b = e.target.closest('button'); if (!b) return; v.currentTime = +b.dataset.t; v.play().catch(() => {}); };
+    now.innerHTML = `<span class="eyebrow">Arrêt ${i + 1} sur ${ch.length} · ${KIND[c.kind]}</span><h2>${esc(c.head)}</h2><p class="hint">${c.day}</p>`
+      + (c.lines.length ? `<ul>${c.lines.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '')
+      + (ba ? `<div class="ba">${ba}</div>` : '') + (c.reading ? `<p class="reading">${esc(c.reading)}</p>` : '');
+  } else {
+    now.dataset.kind = '';
+    const t = v.currentTime;
+    now.innerHTML = `<span class="eyebrow">En ce moment dans le film</span><h2>${!nxt ? 'Fin du film' : t < 12 && i < 0 ? 'Ouverture' : 'Le graphe grandit'}</h2>`
+      + (nxt ? `<p class="hint">Prochain arrêt à ${clock(nxt.time)} : ${esc(nxt.head)} (${nxt.day}).</p>` : `<p class="hint">Tous les arrêts sont passés. Cliquez un repère pour en revoir un.</p>`);
+  }
+}
+
+function sync() {
+  const d = v.duration || 205.5, i = index(), inside = i >= 0 && v.currentTime < ch[i].time + STOP;
+  $('done').style.width = Math.min(100, 100 * v.currentTime / d) + '%';
+  const key = inside ? i : -1 - (i + 1) * 100;          // repaint only when the stop (or the gap) changes
+  if (key === cur) return;
+  cur = key;
+  document.querySelectorAll('[data-i]').forEach(b => {
+    const on = inside && +b.dataset.i === i;
+    b.classList.toggle('on', on);
+    on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+  });
+  $('prev').disabled = !ch.length || v.currentTime <= ch[0].time + 1;
+  $('next').disabled = !ch.length || i >= ch.length - 1;
+  panel(i, inside);
+}
+
+function list() {
+  ol.innerHTML = ch.map((c, i) => filter !== 'all' && (filter === 'acc' ? c.kind === 'type' : c.kind !== 'type') ? '' :
+    `<li><button type="button" class="stop" data-i="${i}"><span class="t">${clock(c.time)}</span><span class="mk ${c.kind}"></span>`
+    + `<span><b>${esc(c.head)}</b><small>${c.day} · ${KIND[c.kind]}</small></span></button></li>`).join('');
+  cur = -2; sync();
+}
+
+fetch('chapters.json').then(r => r.json()).then(data => {
+  ch = data.map(c => {
+    const [y, m, d] = c.date.split('-').map(Number);
+    const kind = c.incident ? 'false' : c.kind === 'type' ? 'type' : 'acc';
+    return {...c, kind, lines: c.lines || [], day: `${d} ${M[m - 1]} ${y}`,
+            head: kind === 'false' ? 'Le dossier est vidé puis restauré' : kind === 'type' ? c.title : (SIG[c.signal] || c.signal)};
+  });
+  const place = () => { const d = v.duration || 205.5; frise.querySelectorAll('button').forEach(b => b.style.left = 100 * ch[+b.dataset.i].time / d + '%'); };
+  frise.insertAdjacentHTML('beforeend', ch.map((c, i) =>
+    `<button type="button" data-i="${i}" title="${clock(c.time)} · ${esc(c.head)}" aria-label="Aller à ${clock(c.time)} : ${esc(c.head)}, ${c.day}"><span class="mk ${c.kind}"></span></button>`).join(''));
+  place(); v.addEventListener('loadedmetadata', place);
+  list();
+}).catch(() => { ol.innerHTML = '<li class="hint">Les arrêts n\'ont pas pu être chargés. La vidéo reste lisible ; rechargez la page pour retrouver la frise.</li>'; });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-i]');
+  if (b) return goTo(+b.dataset.i);
+  if (e.target === frise || e.target === $('done')) {       // click on the bare frise: seek there
+    const r = frise.getBoundingClientRect();
+    v.currentTime = (v.duration || 205.5) * (e.clientX - r.left) / r.width;
+  }
+});
+$('prev').onclick = () => { const i = index(); goTo(Math.max(0, v.currentTime < ch[Math.max(i, 0)].time + 2 ? i - 1 : i)); };
+$('next').onclick = () => goTo(Math.min(ch.length - 1, index() + 1));
+$('filter').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f;
+  $('filter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
+document.querySelector('.speed').onclick = e => { const b = e.target.closest('button'); if (!b) return; v.playbackRate = +b.dataset.rate;
+  document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+['timeupdate', 'seeked', 'loadedmetadata'].forEach(ev => v.addEventListener(ev, sync));
 }
 </script>
 </body>
