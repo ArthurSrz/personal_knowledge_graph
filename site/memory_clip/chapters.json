@@ -1,0 +1,110 @@
+[
+ {
+  "time": 15.27,
+  "date": "2025-04-25",
+  "notes": [
+   "Retrieval Augmented Generation",
+   "Evaluation metrics",
+   "ML system monitoring",
+   "Deployment",
+   "Knowledge graph"
+  ],
+  "signal": "merge"
+ },
+ {
+  "time": 32.2,
+  "date": "2026-06-11",
+  "notes": [
+   "Clause Classification Heuristic",
+   "Provenance",
+   "Bespoke",
+   "Boilerplate",
+   "Model contract"
+  ],
+  "signal": "core_shift"
+ },
+ {
+  "time": 42.2,
+  "date": "2026-06-26",
+  "notes": [
+   "AI",
+   "AI Hierarchy of needs",
+   "AI Proof detection model",
+   "AI engineering",
+   "AI stack"
+  ],
+  "signal": "spectral"
+ },
+ {
+  "time": 47.0,
+  "date": "2026-06-28",
+  "notes": [
+   "excel",
+   "Excel vs. Gsheet problem",
+   "differences",
+   "handled-vs-gaps",
+   "conditional-formatting"
+  ],
+  "signal": "merge"
+ },
+ {
+  "time": 57.27,
+  "date": "2026-07-25",
+  "notes": [
+   "ML models",
+   "ML system monitoring",
+   "Model tuning",
+   "Data model",
+   "Multilayer perceptron"
+  ],
+  "signal": "core_shift"
+ },
+ {
+  "time": 61.93,
+  "date": "2026-07-25",
+  "notes": [
+   "Data",
+   "Inference",
+   "Vector index",
+   "Knowledge graph",
+   "Python"
+  ],
+  "signal": "merge"
+ },
+ {
+  "time": 74.07,
+  "date": "2026-11-16",
+  "notes": [
+   "Data leakage",
+   "Calibration",
+   "Time-shifted scoring",
+   "Group K-Fold Cross Validation",
+   "feature"
+  ],
+  "signal": "merge"
+ },
+ {
+  "time": 84.87,
+  "date": "2026-11-22",
+  "notes": [
+   "continuant",
+   "generically dependent continuant",
+   "Process",
+   "Inference",
+   "information content entity"
+  ],
+  "signal": "core_shift"
+ },
+ {
+  "time": 90.07,
+  "date": "2026-11-22",
+  "notes": [
+   "machine learning",
+   "Data preparation",
+   "Provenance",
+   "agent",
+   "Data privacy"
+  ],
+  "signal": "centrality_shift"
+ }
+]
