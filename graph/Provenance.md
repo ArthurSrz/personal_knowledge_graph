@@ -35,3 +35,11 @@ Audit method, to prove no artifact cites an excluded document:
 3. Read the **abbreviation legends**: a legend defining a short form ("Tool = training module 2026") turns every "Tool p.X" in that artifact into a citation. Another artifact reusing the same short form without a legend may mean a different document; check the page numbers against both before flagging it.
 
 When the excluded document was the **only** source, do not leave the statement unsourced: keep it, marked "to confirm with <role>", so it does not read as a [[normative statement]]. A gap phrased as "the training says X, practice says Y" loses one side: rewrite it from the remaining sources.
+
+## Provenance of an AI edit: the prompt is the first source
+
+An artifact version made by an agent has three causes: the **request** ([[AI prompt]]) that launched it, the sources it read, and the rules it applied. The change summary says *what* changed; only the request says *why that form*.
+
+Rule: before presenting or defending an artifact, open its version history, and for each version you must be able to explain, read the conversation behind it: first the request (verbatim), then the agent's closing message (its stated limits). Keep a three-column trace: **element · version · cause (request / source / rule)**.
+
+Consequence: a wrong premise in the request propagates into the artifact as a design choice. Re-read the request against the scope card of [[research interview]] before trusting the output.
