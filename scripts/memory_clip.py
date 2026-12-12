@@ -582,6 +582,7 @@ def _key_card(self, ts):
     """Second intro card (7 s): how to read the film."""
     a = ease(ts / 0.8) * (1 - ease((ts - 6.2) / 0.8))
     cx, y = W / 2, H * 0.2
+    self.scrim(y - 190, y + 62 * 7 + 170, 0.94 * a)   # the graph must not show through the text
     self.text("Comment lire ce film", cx, y, 60, alpha=a, anchor="c")
     items = [
         ((0.95, 0.95, 0.95), "Chaque image est un état du graphe : un commit git du vault."),
