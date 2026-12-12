@@ -43,3 +43,31 @@ git show <sha>:"daily/<fichier>.md" > "daily/<fichier>.md"   # restaurer
 - Dans les réglages d'obsidian-git, préférer la stratégie de pull **« merge »** plutôt que « rebase » : un merge qui échoue laisse la branche intacte ; un rebase qui échoue laisse le repo en état intermédiaire (detached HEAD) que le plugin gère mal.
 - Au moindre symptôme bizarre (fichiers qui disparaissent, erreurs d'upstream), lancer `git status` en terminal : la mention « rebasing » dit tout. Ne pas laisser un rebase traîner.
 - Activer le plugin core **File Recovery** d'Obsidian comme second filet de sécurité (snapshots locaux indépendants de git).
+
+## 2026-12-12 — Le logic gate ne démarre plus : `.venv-gate/bin/python` introuvable
+
+### Symptômes
+
+- `.venv-gate/bin/python scripts/test_gate.py` → `no such file or directory: .venv-gate/bin/python`, alors que le fichier apparaît dans `ls`.
+
+### Cause racine
+
+Un venv ne copie pas l'interpréteur : `.venv-gate/bin/python` est un lien vers `python3.13`, qui pointe à son tour vers le Python d'origine (`home = /Library/Frameworks/Python.framework/Versions/3.13/bin` dans `pyvenv.cfg`). Ce Python « Framework » 3.13 a été désinstallé (il ne reste que 3.11), donc le lien est cassé. Les hooks du gate (`scripts/hooks/kg-gate.py`) en dépendent.
+
+### Résolution appliquée
+
+```bash
+python3 -m venv --clear .venv-gate          # python3 = pyenv 3.13.1
+.venv-gate/bin/pip install --no-deps -r requirements-gate.txt
+.venv-gate/bin/python scripts/test_gate.py  # 17 tests OK
+```
+
+### Prévention
+
+- Après une mise à jour ou une désinstallation de Python, vérifier `head -1 .venv-gate/pyvenv.cfg` : si le chemin `home` n'existe plus, recréer le venv avec la commande ci-dessus (~10 s).
+
+## 2026-12-12 — `smart_ylim()` plantait sur les plages inférieures à 1
+
+### Cause et correctif
+
+`step = 10 ** int(f"{span:.0e}".split("e+")[-1])` suppose un exposant positif ; pour une plage comme 0,42–0,61 le format donne `2e-01` et `int("2e-01")` lève une erreur. Le découpage se fait désormais sur `"e"` (l'exposant signé), ce qui donne le même résultat pour les plages ≥ 1. La fonction est aussi remontée au niveau du module dans `scripts/count_richness.py` pour être réutilisée (`scripts/memory_events.py`).

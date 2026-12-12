@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La mémoire du graphe</title>
+<meta name="claude:search" content="Un film interactif qui rejoue, commit après commit, la construction d'un graphe de connaissances personnel et s'arrête sur chaque changement d'état notoire. On lance la lecture, on avance image par image ou d'un événement à l'autre, on survole et on clique les notes. Fond noir, nœuds colorés par communauté, frise temporelle des courbes de modularité et de composante géante, panneau latéral des mesures. Proche d'une visualisation de réseau dynamique ou d'un time-lapse de graphe.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* Same world as site/index.html (Situation Graph): black space, Cormorant Garamond panel,
+   accommodation = situation red, assimilation = concept green, new notes = goal amber. */
+:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--mute:#9a9a9a;--line:#262626;--acc:#ff6b6b;--asm:#96ceb4;--new:#feca57;--typ:#45b7d1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.45 'Cormorant Garamond',Georgia,serif}
+body{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head side" "stage side" "time side";height:100%;overflow:hidden}
+header{grid-area:head;padding:14px 20px 0}
+h1{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:700}
+#sub{margin:4px 0 0;color:var(--mute);font-size:17px}
+#stage{grid-area:stage;position:relative}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:#111;border:1px solid var(--line);padding:3px 8px;font:14px system-ui,sans-serif;display:none;white-space:nowrap}
+#time{grid-area:time;padding:6px 20px 14px;border-top:1px solid var(--line)}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;background:#111;color:var(--ink);border:1px solid #3a3a3a;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var(--new);outline-offset:2px}
+#play{min-width:110px;font-weight:700}
+label{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:16px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+#date{margin-left:auto;font-size:19px;font-weight:700}
+#tl{width:100%;height:110px;display:block;cursor:pointer;touch-action:none}
+#tl text{font:12px system-ui,sans-serif;fill:var(--mute)}
+aside{grid-area:side;border-left:1px solid var(--line);padding:18px 20px;overflow-y:auto}
+h2{font-size:22px;margin:18px 0 6px;font-weight:700}
+h2:first-child{margin-top:0}
+#ev{font-size:24px;font-weight:700;line-height:1.15;margin:0 0 4px}
+#ev.accommodation{color:var(--acc)}#ev.assimilation{color:var(--asm)}#ev.none{color:var(--mute);font-weight:500}
+#msg{color:var(--mute);margin:0;font-size:16px;overflow-wrap:anywhere}
+#st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:0}
+#st div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+#st dt{color:var(--mute)}#st dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:16px}
+.bar i{display:block;height:10px;background:#333;border-radius:2px}
+.bar i b{display:block;height:100%;background:var(--mute);border-radius:2px}
+.bar.hot i b{background:var(--acc)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+#notes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#notes button{min-height:36px;font-size:16px;padding:0 10px}
+#sel{color:var(--mute);font-size:16px}
+#sel a{color:var(--new)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:15px;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:20px}
+@media(max-width:900px){
+ html,body{height:auto;overflow:auto}
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 62vh auto auto;grid-template-areas:"head" "stage" "time" "side"}
+ aside{border-left:0;border-top:1px solid var(--line)}
+ header,#time,aside{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>La mémoire du graphe</h1>
+ <p id="sub">Chaque commit est un état du graphe. Le film s'arrête quand un état se réorganise.</p>
+</header>
+<main id="stage">
+ <canvas id="cv" aria-label="Graphe de connaissances à l'état courant"></canvas>
+ <div id="tip"></div>
+ <div id="load">Chargement du film…</div>
+</main>
+<section id="time">
+ <div id="ctl">
+  <button id="play" type="button">▶ Lecture</button>
+  <button id="prev" type="button" aria-label="État précédent">◀</button>
+  <button id="next" type="button" aria-label="État suivant">▶</button>
+  <button id="jump" type="button">Événement suivant</button>
+  <select id="speed" aria-label="Vitesse">
+   <option value="3">3 états/s</option><option value="8" selected>8 états/s</option><option value="20">20 états/s</option>
+  </select>
+  <label><input type="checkbox" id="halt" checked> S'arrêter sur chaque accommodation</label>
+  <span id="date"></span>
+ </div>
+ <svg id="tl" tabindex="0" role="slider" aria-label="Position dans l'historique"></svg>
+</section>
+<aside>
+ <h2>Changement d'état</h2>
+ <p id="ev" class="none">—</p>
+ <p id="msg"></p>
+ <h2>Surprise par signal</h2>
+ <div id="bars"></div>
+ <h2>Notes en cause</h2>
+ <ul id="notes"></ul>
+ <h2>État</h2>
+ <dl id="st"></dl>
+ <h2>Note sélectionnée</h2>
+ <p id="sel">Clique un nœud ou une note pour suivre son voisinage.</p>
+ <div class="key">
+  <span style="--c:var(--new)">ajoutée à ce commit</span>
+  <span style="--c:var(--acc)">accommodation</span>
+  <span style="--c:var(--asm)">assimilation</span>
+  <span style="--c:var(--typ)">lien typé (frontmatter)</span>
+ </div>
+</aside>
+<script>
+{
+const REPO = 'https://github.com/ArthurSrz/data_knowledge_graph/blob/main/graph/';
+const SIG = {growth:'croissance', merge:'fusions', partition_shift:'communautés', centrality_shift:'centralités', spectral:'spectre', core_shift:'cœur'};
+const ST = {nodes:'notes', edges:'liens', modularity:'modularité', giant_fraction:'composante géante', communities:'communautés', kcore_max:'k-cœur max', components:'composantes', hierarchy_depth:'profondeur hiérarchique', clustering:'clustering'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(3) : Number(v).toLocaleString('fr-FR');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = $('cv'), ctx = cv.getContext('2d'), tl = $('tl');
+let F, N, E, T = 0, playing = false, last = 0, comm = [], commAt = -1, sel = -1, hover = -1, W = 0, H = 0, view;
+
+const alive = (iv, t) => iv.some(([b, d]) => b <= t && (d === null || t < d));
+const born = iv => iv[0][0];
+const hue = c => `hsl(${(c * 137.508) % 360} 62% 62%)`;
+
+async function load() {
+  const r = await fetch('film.json');
+  const reader = r.body.getReader(); const chunks = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length;
+    $('load').textContent = `Chargement du film… ${(got / 1e6).toFixed(1)} Mo`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+}
+
+function communitiesAt(t) {            // replay the community changes up to frame t
+  if (t < commAt) { comm = new Array(N.length).fill(-1); commAt = -1; }
+  for (let i = commAt + 1; i <= t; i++) for (const [n, c] of F[i].cm) comm[n] = c;
+  commAt = t;
+}
+
+function size() {
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const s = Math.min(W, H) / 2 - 28; view = {cx: W / 2, cy: H / 2, s};
+  draw(); timeline();
+}
+const px = n => [view.cx + N[n][1] * view.s, view.cy + N[n][2] * view.s];
+
+function state(t) {                    // alive nodes/edges and degrees at frame t
+  const deg = new Uint16Array(N.length), es = [];
+  for (const e of E) if (alive(e[3], t)) { es.push(e); deg[e[0]]++; deg[e[1]]++; }
+  return {deg, es};
+}
+
+function draw() {
+  if (!F) return;
+  communitiesAt(T);
+  const {deg, es} = state(T), f = F[T];
+  const nb = new Set();
+  if (sel >= 0) for (const e of es) { if (e[0] === sel) nb.add(e[1]); if (e[1] === sel) nb.add(e[0]); }
+  const focus = new Set(sel >= 0 ? [sel, ...nb] : (f.notes || []).map(n => idx.get(n)).filter(x => x !== undefined));
+  ctx.clearRect(0, 0, W, H);
+  for (const e of es) {                // edges first, typed ones brighter
+    const [x1, y1] = px(e[0]), [x2, y2] = px(e[1]);
+    const lit = sel >= 0 && (e[0] === sel || e[1] === sel);
+    ctx.strokeStyle = lit ? '#feca57' : e[2] ? 'rgba(69,183,209,.38)' : 'rgba(255,255,255,.09)';
+    ctx.lineWidth = lit ? 1.4 : e[2] ? .8 : .6;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  const fresh = new Set(f.add);
+  for (let n = 0; n < N.length; n++) {
+    if (!deg[n]) continue;             // orphans are never shown (design constraint 1)
+    const [x, y] = px(n), r = 1.6 + Math.sqrt(deg[n]) * 1.1;
+    const dim = (sel >= 0 || focus.size) && !focus.has(n);
+    ctx.globalAlpha = dim ? .35 : 1;
+    ctx.fillStyle = comm[n] >= 0 ? hue(comm[n]) : '#888';
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    const age = T - born(N[n][3]);
+    if (fresh.has(n) || (age >= 0 && age < 3 && !reduce)) {
+      ctx.strokeStyle = '#feca57'; ctx.lineWidth = 1.5; ctx.globalAlpha = fresh.has(n) ? 1 : .5;
+      ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 7); ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+  // labels: the busiest hubs, plus whatever is in focus
+  const hubs = [...deg.keys()].sort((a, b) => deg[b] - deg[a]).slice(0, 10);
+  ctx.font = '13px system-ui,sans-serif'; ctx.textBaseline = 'middle';
+  for (const n of new Set([...hubs, ...focus])) {
+    if (!deg[n]) continue;
+    const [x, y] = px(n), lbl = N[n][0];
+    ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText(lbl, x + 7, y);
+    ctx.fillStyle = focus.has(n) ? '#feca57' : '#d8d8d8'; ctx.fillText(lbl, x + 7, y);
+  }
+  panel(f, deg);
+}
+
+function panel(f, deg) {
+  const d = new Date(f.d);
+  $('date').textContent = d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) + ` · ${T + 1}/${F.length}`;
+  const ev = f.ev || 'none';
+  $('ev').className = ev;
+  $('ev').textContent = ev === 'accommodation' ? 'Accommodation : la structure se réorganise'
+    : ev === 'assimilation' ? 'Assimilation : nouveau matériau absorbé' : 'Pas de changement notoire';
+  $('msg').textContent = `${f.s} — ${f.c}` + (f.dl ? ` · +${f.dl.added} / −${f.dl.removed} notes, +${f.dl.added_edges} / −${f.dl.removed_edges} liens` : '');
+  $('bars').innerHTML = Object.entries(SIG).map(([k, l]) => {
+    const z = f.z && f.z[k] !== undefined ? f.z[k] : 0, w = Math.max(0, Math.min(100, z / 6 * 100));
+    return `<div class="bar${z >= 3 ? ' hot' : ''}"><span>${l}</span><i><b style="width:${w}%"></b></i><span>${z.toFixed(1)}</span></div>`;
+  }).join('');
+  $('notes').innerHTML = (f.notes || []).map(n => `<li><button type="button" data-n="${esc(n)}">${esc(n)}</button></li>`).join('') || '<li style="color:var(--mute)">—</li>';
+  $('st').innerHTML = Object.entries(ST).map(([k, l]) => `<div><dt>${l}</dt><dd>${fmt(f.st[k])}</dd></div>`).join('');
+  if (sel >= 0) {
+    const iv = N[sel][3], since = F[born(iv)].d;
+    $('sel').innerHTML = `<b>${esc(N[sel][0])}</b> · degré ${deg[sel]} · née le ${esc(new Date(since).toLocaleDateString('fr-FR'))}`
+      + (alive(iv, T) ? '' : ' · absente à cet état') + ` · <a href="${REPO}${encodeURIComponent(N[sel][0])}.md">ouvrir la note</a>`;
+  }
+}
+
+function timeline() {                  // modularity + giant component, event markers, playhead
+  if (!F) return;
+  const w = tl.clientWidth, h = tl.clientHeight, pad = 30, n = F.length;
+  const x = i => pad + i / (n - 1) * (w - 2 * pad);
+  const series = (k, top, bot) => {
+    const v = F.map(f => f.st[k]), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1;
+    return v.map((y, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${(bot - (y - lo) / sp * (bot - top)).toFixed(1)}`).join('');
+  };
+  const marks = F.map((f, i) => f.ev === 'accommodation'
+    ? `<path d="M${x(i)},${h - 22}l4,5l-4,5l-4,-5z" fill="#ff6b6b"/>`
+    : f.ev === 'assimilation' ? `<circle cx="${x(i)}" cy="${h - 17}" r="2" fill="#96ceb4"/>` : '').join('');
+  const years = []; let yPrev = '';
+  F.forEach((f, i) => { const y = f.d.slice(0, 4); if (y !== yPrev) { years.push([i, y]); yPrev = y; } });
+  tl.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  tl.innerHTML = `<path d="${series('modularity', 8, 44)}" fill="none" stroke="#c9c9c9" stroke-width="1.2"/>
+    <path d="${series('giant_fraction', 50, 84)}" fill="none" stroke="#45b7d1" stroke-width="1.2"/>
+    <text x="${pad}" y="20">modularité</text><text x="${pad}" y="62" style="fill:#45b7d1">composante géante</text>
+    ${years.map(([i, y]) => `<text x="${x(i) + 3}" y="${h - 2}">${y}</text><line x1="${x(i)}" x2="${x(i)}" y1="4" y2="${h - 14}" stroke="#262626"/>`).join('')}
+    ${marks}<line x1="${x(T)}" x2="${x(T)}" y1="0" y2="${h}" stroke="#feca57" stroke-width="2"/>`;
+  tl.setAttribute('aria-valuemin', 1); tl.setAttribute('aria-valuemax', n); tl.setAttribute('aria-valuenow', T + 1);
+  tl.setAttribute('aria-valuetext', F[T].d.slice(0, 10));
+}
+
+function go(t) { T = Math.max(0, Math.min(F.length - 1, t)); draw(); timeline(); }
+function setPlay(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Lecture'; if (p) { last = 0; requestAnimationFrame(tick); } }
+function tick(ts) {
+  if (!playing) return;
+  if (!last) last = ts;
+  if (ts - last >= 1000 / +$('speed').value) {
+    last = ts;
+    if (T >= F.length - 1) return setPlay(false);
+    go(T + 1);
+    if ($('halt').checked && F[T].ev === 'accommodation') return setPlay(false);   // the Bergsonian stop
+  }
+  requestAnimationFrame(tick);
+}
+const nextEvent = () => { for (let i = T + 1; i < F.length; i++) if (F[i].ev) return go(i); };
+const seek = ev => { const r = tl.getBoundingClientRect(); go(Math.round((ev.clientX - r.left - 30) / (r.width - 60) * (F.length - 1))); };
+const nodeAt = (mx, my) => {
+  const {deg} = state(T); let best = -1, bd = 144;
+  for (let n = 0; n < N.length; n++) { if (!deg[n]) continue; const [x, y] = px(n), d = (x - mx) ** 2 + (y - my) ** 2; if (d < bd) { bd = d; best = n; } }
+  return best;
+};
+let idx;
+
+$('play').onclick = () => setPlay(!playing);
+$('prev').onclick = () => { setPlay(false); go(T - 1); };
+$('next').onclick = () => { setPlay(false); go(T + 1); };
+$('jump').onclick = () => { setPlay(false); nextEvent(); };
+tl.onpointerdown = e => { setPlay(false); tl.setPointerCapture(e.pointerId); seek(e); tl.onpointermove = seek; };
+tl.onpointerup = () => { tl.onpointermove = null; };
+tl.onkeydown = e => { if (e.key === 'ArrowRight') go(T + 1); else if (e.key === 'ArrowLeft') go(T - 1); else return; e.preventDefault(); };
+document.onkeydown = e => {
+  if (e.target.closest('button,select,input,svg')) return;
+  if (e.key === ' ') { e.preventDefault(); setPlay(!playing); }
+  else if (e.key === 'ArrowRight') go(T + 1); else if (e.key === 'ArrowLeft') go(T - 1);
+  else if (e.key === 'n' || e.key === 'N') nextEvent();
+};
+cv.onmousemove = e => {
+  const r = cv.getBoundingClientRect(), n = nodeAt(e.clientX - r.left, e.clientY - r.top), tip = $('tip');
+  if (n !== hover) { hover = n; tip.style.display = n < 0 ? 'none' : 'block'; if (n >= 0) tip.textContent = N[n][0]; }
+  if (n >= 0) { tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; }
+};
+cv.onmouseleave = () => { $('tip').style.display = 'none'; hover = -1; };
+cv.onclick = e => { const r = cv.getBoundingClientRect(); sel = nodeAt(e.clientX - r.left, e.clientY - r.top); draw(); };
+$('notes').onclick = e => { const b = e.target.closest('button'); if (b) { sel = idx.get(b.dataset.n) ?? -1; draw(); } };
+
+load().then(film => {
+  F = film.frames; N = film.nodes; E = film.edges;
+  idx = new Map(N.map((n, i) => [n[0], i]));
+  comm = new Array(N.length).fill(-1);
+  const acc = F.filter(f => f.ev === 'accommodation').length, asm = F.filter(f => f.ev === 'assimilation').length;
+  $('sub').textContent = `${F.length} états de graph/ du ${new Date(F[0].d).toLocaleDateString('fr-FR')} au ${new Date(F[F.length - 1].d).toLocaleDateString('fr-FR')} : ${acc} accommodations, ${asm} assimilations.`;
+  $('load').remove();
+  const ro = new ResizeObserver(size); ro.observe(cv); ro.observe(tl);
+  T = Math.max(0, F.findIndex(f => f.ev === 'accommodation'));
+  size();
+}).catch(err => { $('load').textContent = 'Impossible de charger film.json : ' + err.message; });
+}
+</script>
+</body>
+</html>
