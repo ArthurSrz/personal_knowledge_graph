@@ -666,7 +666,7 @@ def main():
     n = int(script.duration * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
-                           "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / "clip.mp4")],
+                           "-crf", "26", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / "clip.mp4")],
                           stdin=subprocess.PIPE)
     for i in range(n):
         ff.stdin.write(bytes(r.frame(i / FPS).get_data()))
