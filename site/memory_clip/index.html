@@ -16,12 +16,18 @@ h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 6px;font-weight:
 p{margin:0;color:var(--mute);max-width:70ch}
 video{display:block;width:100%;aspect-ratio:16/9;background:#000;margin-top:22px;border:1px solid var(--line)}
 h2{font-size:26px;margin:28px 0 10px}
-ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
 li button{width:100%;min-height:44px;text-align:left;font:inherit;color:var(--ink);background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:10px 14px;cursor:pointer}
 li button:hover{border-color:var(--ink);border-left-color:var(--acc)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--new);outline-offset:2px}
 li b{display:block;font-size:19px}
 li span{color:var(--mute);font-size:16px}
+li button.inc{border-left-color:#777}
+li ul{list-style:none;padding:0;margin:8px 0 0;font:15px/1.45 system-ui,sans-serif;color:#d8d8d8}
+li ul li{margin:0 0 4px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0;font:15px system-ui,sans-serif;color:var(--mute)}
+.ba b{color:var(--new);font-weight:600;font-size:15px;display:inline}
+li em{display:block;color:var(--new);font-size:17px;margin-top:6px}
 .more{margin-top:26px;font-size:19px}
 .more a{color:var(--new)}
 </style>
@@ -29,9 +35,9 @@ li span{color:var(--mute);font-size:16px}
 <body>
 <div class="band"><main>
  <h1>La mémoire du graphe</h1>
- <p>410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. 41 transitions ont changé sa structure de façon surprenante : 30 accommodations, 11 assimilations. Le film s'arrête sur les neuf plus fortes.</p>
+ <p>410 états git d'un graphe de connaissances, du 17 février 2025 au 12 décembre 2026. 41 transitions ont changé sa structure de façon surprenante : 30 accommodations, 11 assimilations. Le film s'arrête sur les neuf plus fortes et explique, pour chacune, ce qui a bougé : îlots qui fusionnent, notes qui entrent ou sortent du cœur, communautés redécoupées.</p>
  <video id="v" src="clip.mp4" controls playsinline muted preload="metadata"></video>
- <h2>Les arrêts sur image</h2>
+ <h2>Les arrêts sur image, expliqués</h2>
  <ol id="ch"></ol>
  <p class="more"><a href="explorer.html">Ouvrir l'explorateur</a> pour avancer état par état et cliquer les notes.</p>
 </main></div>
@@ -44,7 +50,11 @@ const v = document.getElementById('v'), ol = document.getElementById('ch');
 fetch('chapters.json').then(r => r.json()).then(ch => {
   ol.innerHTML = ch.map(c => {
     const [y, m, d] = c.date.split('-').map(Number);
-    return `<li><button type="button" data-t="${+c.time}"><b>${d} ${M[m - 1]} ${y} · ${esc(SIG[c.signal] || c.signal)}</b><span>${c.notes.map(esc).join(', ')}</span></button></li>`;
+    const head = c.incident ? 'faux souvenir' : esc(SIG[c.signal] || c.signal);
+    const ba = (c.before_after || []).map(([l, a, b]) => `<span>${esc(l)}</span><span>${esc(a)} → <b>${esc(b)}</b></span>`).join('');
+    return `<li><button type="button" class="${c.incident ? 'inc' : ''}" data-t="${+c.time}"><b>${d} ${M[m - 1]} ${y} · ${head}</b>`
+      + `<ul>${(c.lines || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="ba">${ba}</div>`
+      + (c.reading ? `<em>${esc(c.reading)}</em>` : '') + `</button></li>`;
   }).join('');
 }).catch(() => { ol.innerHTML = '<li><span>Chapitres indisponibles.</span></li>'; });
 ol.onclick = e => { const b = e.target.closest('button'); if (!b) return; v.currentTime = +b.dataset.t; v.play().catch(() => {}); };

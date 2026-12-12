@@ -32,9 +32,9 @@ FR_SIGNAL = {"merge": "des îlots fusionnent", "partition_shift": "les communaut
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 # pacing (seconds)
-INTRO, OUTRO = 5.0, 7.0
+INTRO, OUTRO = 12.0, 7.0     # title card, then the reading key
 PER_STATE = 4 / FPS          # base speed: 4 frames per git state
-HOLD, DIVE = 2.6, 0.9        # stop on an event, camera move in/out
+HOLD, DIVE = 7.0, 0.9        # stop on an event (long enough to read the card), camera move in/out
 N_HOLDS = 9                  # the strongest accommodations get a full stop
 
 
@@ -88,6 +88,113 @@ class Film:
         self.born = np.array([v[3][0][0] for v in self.N])
         self.idx = {v[0]: i for i, v in enumerate(self.N)}
 
+    def graph_at(self, k):
+        import networkx as nx
+        g = nx.Graph()
+        m = self.ep[k]
+        g.add_edges_from(zip(self.src[m].tolist(), self.dst[m].tolist()))
+        return g
+
+    def explain(self, k):
+        """What concretely changed between state k-1 and k: data for the event card.
+
+        Returns {"signals": [...], "lines": [(kind, text)], "before_after": [(label, a, b)],
+                 "lit": node ids to light (amber), "out": node ids that left the core (red ring)}.
+        """
+        import networkx as nx
+        from collections import Counter
+        name = lambda i: self.N[i][0]
+        g0, g1 = self.graph_at(k - 1), self.graph_at(k)
+        fr, fr0 = self.F[k], self.F[k - 1]
+        sig = sorted(((v, s) for s, v in fr["z"].items() if s != "growth" and v >= 3), reverse=True)
+        out = {"signals": [s for _, s in sig], "lines": [], "lit": set(), "out": set()}
+
+        # islands joining: components of k-1 that end up in one component at k
+        comp0 = {n: i for i, c in enumerate(nx.connected_components(g0)) for n in c}
+        size0 = Counter(comp0.values())
+        islands = []
+        for c in nx.connected_components(g1):
+            olds = {comp0[n] for n in c if n in comp0}
+            if len(olds) > 1:
+                main = max(olds, key=lambda o: size0[o])
+                for o in olds - {main}:
+                    members = [n for n in comp0 if comp0[n] == o]
+                    hub = max(members, key=lambda n: g0.degree(n))
+                    islands.append((size0[o], hub, size0[main]))
+        islands.sort(reverse=True)
+        if islands:
+            parts = ", ".join(f"« {name(h)} » ({s} notes)" for s, h, _ in islands[:3])
+            more = f" et {len(islands) - 3} autres" if len(islands) > 3 else ""
+            verb = "îlots rejoignent" if len(islands) > 1 else "îlot rejoint"
+            out["lines"].append(("merge", f"{len(islands)} {verb} un ensemble plus grand : {parts}{more}."))
+            out["lit"] |= {h for _, h, _ in islands[:3]}
+
+        # main k-core: who enters, who leaves
+        core0, core1 = nx.core_number(g0), nx.core_number(g1)
+        k0, k1 = max(core0.values(), default=0), max(core1.values(), default=0)
+        m0 = {n for n, v in core0.items() if v == k0}
+        m1 = {n for n, v in core1.items() if v == k1}
+        enter = sorted(m1 - m0, key=lambda n: -g1.degree(n))
+        leave = sorted(m0 - m1, key=lambda n: -g0.degree(n))
+        if enter or leave:
+            txt = (f"Cœur : de {len(m0)} notes ({k0}-cœur) à {len(m1)} notes ({k1}-cœur)" if k0 != k1
+                   else f"Cœur ({k1}-cœur) : de {len(m0)} à {len(m1)} notes")
+            if enter:
+                txt += " · entrent : " + ", ".join(name(n) for n in enter[:3]) + ("…" if len(enter) > 3 else "")
+            if leave:
+                txt += " · sortent : " + ", ".join(name(n) for n in leave[:3]) + ("…" if len(leave) > 3 else "")
+            out["lines"].append(("core_shift", txt if txt.endswith("…") else txt + "."))
+            out["lit"] |= set(enter[:3])
+            out["out"] |= set(leave[:3])
+
+        # communities: new groups assembled from several old ones, old ones split
+        c0, c1 = self.comm[k - 1], self.comm[k]
+        alive = np.nonzero(self.np_[k - 1] & self.np_[k] & (c0 >= 0) & (c1 >= 0))[0]
+        fused, split = [], []
+        for new in set(c1[alive].tolist()):
+            src = Counter(c0[alive][c1[alive] == new].tolist())
+            big = [o for o, n in src.items() if n >= 3]
+            if len(big) > 1:
+                fused.append((sum(src.values()), new, len(big)))
+        for old in set(c0[alive].tolist()):
+            dst = Counter(c1[alive][c0[alive] == old].tolist())
+            big = [d for d, n in dst.items() if n >= 3]
+            if len(big) > 1:
+                split.append((sum(dst.values()), old, len(big)))
+        hub_of = lambda labels, cid, deg_k: max(np.nonzero(labels == cid)[0], key=lambda i: self.deg[deg_k][i])
+        bits = []
+        for n, cid, parts in sorted(fused, reverse=True)[:1]:
+            bits.append(f"{parts} communautés fusionnent autour de « {name(hub_of(c1, cid, k))} » ({n} notes)")
+        for n, cid, parts in sorted(split, reverse=True)[:1]:
+            bits.append(f"la communauté de « {name(hub_of(c0, cid, k - 1))} » se scinde en {parts}")
+        if bits:
+            out["lines"].append(("partition_shift", "Communautés : " + " ; ".join(bits) + "."))
+
+        st0, st1 = fr0["st"], fr["st"]
+        out["before_after"] = [
+            ("modularité", f"{st0['modularity']:.2f}", f"{st1['modularity']:.2f}"),
+            ("composante géante", f"{st0['giant_fraction'] * 100:.0f} %", f"{st1['giant_fraction'] * 100:.0f} %"),
+            ("communautés", str(st0["communities"]), str(st1["communities"])),
+            ("taille du cœur", str(len(m0)), str(len(m1))),
+        ]
+        # interpretation, from the dominant signal
+        lead = out["signals"][0] if out["signals"] else "core_shift"
+        out["reading"] = {
+            "merge": "Des savoirs séparés se raccordent : la connaissance naît des liens, pas des notes (Erdős–Rényi).",
+            "core_shift": "Ce que le graphe tient pour central change : le schéma se réorganise (Piaget, SLIMM).",
+            "partition_shift": "Les domaines se redécoupent : les catégories elles-mêmes bougent (Thagard).",
+            "spectral": "La forme globale du graphe change : goulots, ponts et connexité se réarrangent.",
+            "centrality_shift": "Les chemins entre concepts se déplacent : d'autres notes deviennent des ponts.",
+        }[lead]
+        # a vault emptied by a sync glitch is structurally huge but is not a memory
+        out["incident"] = fr["st"]["nodes"] < 0.5 * fr0["st"]["nodes"]
+        if out["incident"]:
+            out["lines"] = [("incident", f"graph/ passe de {fr0['st']['nodes']} à {fr['st']['nodes']} notes : "
+                             "le dossier a été vidé par une synchronisation, puis restauré neuf minutes plus tard.")]
+            out["reading"] = ("Structurellement, c'est le plus grand changement de l'histoire du vault. "
+                              "Mais rien n'a été appris : la surprise ne suffit pas, il faut un critère de réalité.")
+        return out
+
     def holds(self):
         """The N_HOLDS strongest accommodations, by structural surprise."""
         acc = [(max(v for s, v in f["z"].items() if s != "growth"), k)
@@ -138,6 +245,7 @@ class Renderer:
         self.stage = (W * 0.5, H * 0.47, min(W, H) * 0.43)  # cx, cy, scale
         mods = np.array([fr["st"]["modularity"] for fr in film.F])
         gias = np.array([fr["st"]["giant_fraction"] for fr in film.F])
+        self.expl = {k: film.explain(k) for k in script.hold_states}
         self.curves = [(mods - mods.min()) / (np.ptp(mods) or 1), (gias - gias.min()) / (np.ptp(gias) or 1)]
 
     # -- helpers ----------------------------------------------------------
@@ -189,11 +297,15 @@ class Renderer:
         e_alpha = blend(f.ep.astype(np.float32))
         deg = f.deg[k] * (1 - fr) + f.deg[k1] * fr
         n_alpha = n_alpha * np.clip(deg, 0, 1)          # orphans never shown
-        intro_fade = ease(cue["p"] * 1.6) if cue["phase"] == "intro" else 1.0
+        intro_fade = 1.0
+        if cue["phase"] == "intro":
+            ts = cue["p"] * INTRO   # title card: graph rises; reading key: graph steps back behind the text
+            intro_fade = ease(ts / 3) * (1 - 0.8 * ease((ts - 4.5) / 0.8) * (1 - ease((ts - 11.2) / 0.8)))
         P = np.array([proj(x, y) for x, y in f.xy])
         focus = set()
         if cue["event"] is not None:
-            focus = {f.idx[n] for n in f.F[cue["event"]].get("notes", []) if n in f.idx}
+            ex = self.expl[cue["event"]]
+            focus = {f.idx[n] for n in f.F[cue["event"]].get("notes", [])[:5] if n in f.idx} | ex["lit"] | ex["out"]
         dim = 1 - 0.6 * cue["dive"] if focus else 1.0
 
         # edges: associative faint, typed cyan; batched per alpha band
@@ -236,6 +348,14 @@ class Renderer:
                 c.set_line_width(1.5)
                 c.stroke()
 
+        if cue["event"] is not None:                      # notes leaving the core: red ring
+            for i in self.expl[cue["event"]]["out"]:
+                x, y = P[i]
+                c.arc(x, y, rad[i] + 6, 0, 2 * math.pi)
+                c.set_source_rgba(*RED, cue["dive"])
+                c.set_line_width(2.5)
+                c.stroke()
+
         # labels: hubs always, the event's notes during a stop
         hubs = np.argsort(-deg)[:9]
         for i in hubs:
@@ -254,11 +374,15 @@ class Renderer:
         f, c = self.f, self.ctx
         st = f.F[k]["st"]
         if cue["phase"] == "intro":
-            a = ease(cue["p"] * 2) * (1 - ease((cue["p"] - 0.75) * 4))
+            ts = cue["p"] * INTRO
+            if ts >= 5.0:
+                self.key_card(ts - 5.0)
+                return
+            a = ease(ts / 1.2) * (1 - ease((ts - 4.2) / 0.8))
             self.text("La mémoire du graphe", W / 2, H * 0.44, 92, alpha=a, anchor="c")
             self.text("Une donnée devient mémoire quand elle change l'état du tout.", W / 2, H * 0.44 + 70, 34,
                       (0.7, 0.7, 0.7), a, anchor="c")
-            self.text(f"personal knowledge graph · {f.S} états git · {fr_date(f.F[0]['d'])} → {fr_date(f.F[-1]['d'])}",
+            self.text(f"personal knowledge graph · {f.S} états git · du {fr_date(f.F[0]['d'])} au {fr_date(f.F[-1]['d'])}",
                       W / 2, H * 0.44 + 120, 24, (0.55, 0.55, 0.55), a, SANS, anchor="c")
             return
         hud_a = 1.0 if cue["phase"] != "outro" else 1 - ease(cue["p"] * 3)
@@ -305,17 +429,7 @@ class Renderer:
         c.set_source_rgba(*AMBER, hud_a); c.fill()
         # event card
         if cue["phase"] == "hold":
-            fr = f.F[cue["event"]]
-            a = cue["dive"]
-            sig, z = max(((s, v) for s, v in fr["z"].items() if s != "growth"), key=lambda kv: kv[1])
-            c.rectangle(64, H * 0.60, 640, 170)
-            c.set_source_rgba(0, 0, 0, 0.72 * a); c.fill()
-            c.rectangle(64, H * 0.60, 4, 170); c.set_source_rgba(*RED, a); c.fill()
-            self.text("Accommodation", 92, H * 0.60 + 52, 44, RED, a, bold=True)
-            self.text(f"{FR_SIGNAL.get(sig, sig)}  ·  surprise z = {z:.0f}", 92, H * 0.60 + 96, 26, alpha=a)
-            dl = fr.get("dl", {})
-            self.text(f"+{dl.get('added', 0)} notes · +{dl.get('added_edges', 0)} liens · "
-                      f"−{dl.get('removed_edges', 0)} liens", 92, H * 0.60 + 136, 20, (0.6, 0.6, 0.6), a, SANS)
+            self.event_card(cue)
         elif cue["phase"] == "run":
             # brief tag on non-held events as the playhead passes them
             for i in range(max(0, k - 6), k + 1):
@@ -323,7 +437,9 @@ class Renderer:
                 if fr.get("ev") and i not in self.s.hold_states:
                     a = max(0.0, 1 - (t - i) / 6)
                     col = RED if fr["ev"] == "accommodation" else GREEN
-                    self.text(fr["ev"], 66, 176, 24, col, a * hud_a, SANS, bold=True)
+                    zs = {s_: v for s_, v in fr["z"].items() if s_ != "growth"}
+                    sig = max(zs, key=zs.get) if zs else ""
+                    self.text(f"{fr['ev']} · {FR_SIGNAL.get(sig, sig)}", 66, 176, 24, col, a * hud_a, SANS, bold=True)
         if cue["phase"] == "outro":
             a = ease((cue["p"] - 0.2) * 2.5)
             acc = sum(1 for fr in f.F if fr.get("ev") == "accommodation")
@@ -331,6 +447,91 @@ class Renderer:
             self.text(f"{f.S} états · {acc + asm} changements notoires", W / 2, H * 0.42, 64, alpha=a, anchor="c")
             self.text(f"{acc} accommodations · {asm} assimilations", W / 2, H * 0.42 + 62, 34, (0.75, 0.75, 0.75), a, anchor="c")
             self.text("Le reste a été stocké. Ceci a été mémorisé.", W / 2, H * 0.42 + 130, 30, AMBER, a, anchor="c")
+
+
+def wrap(ctx, text, size, width, font=SANS):
+    ctx.select_font_face(font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+    lines, cur = [], ""
+    for w in text.split():
+        trial = f"{cur} {w}".strip()
+        if ctx.text_extents(trial).x_advance > width and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    return lines + [cur] if cur else lines
+
+
+def _event_card(self, cue):
+    """Left panel during a stop: what kind of change, what concretely moved, before -> after, reading."""
+    f, c = self.f, self.ctx
+    k = cue["event"]
+    ex, fr = self.expl[k], f.F[k]
+    u = cue["p"] * (HOLD + 2 * DIVE)                  # seconds into the stop
+    step = lambda i: ease((u - 0.6 - 0.9 * i) / 0.5)  # lines arrive one after another
+    x, y0, wd = 64, 205, 700
+    rows = []
+    for kind, txt in ex["lines"]:
+        rows += [("line", l) for l in wrap(c, txt, 21, wd - 60)]
+    reading = wrap(c, ex["reading"], 24, wd - 60, SERIF)
+    hgt = 120 + 30 * len(rows) + 4 * 36 + 34 * len(reading) + 70
+    out = ease(1 - (u - HOLD - DIVE) / DIVE) if u > HOLD + DIVE else 1.0
+    c.rectangle(x, y0, wd, hgt); c.set_source_rgba(0, 0, 0, 0.8 * step(-1) * out); c.fill()
+    c.rectangle(x, y0, 4, hgt); c.set_source_rgba(*RED, step(-1) * out); c.fill()
+    y = y0 + 54
+    title, col = ("Faux souvenir", (0.75, 0.75, 0.75)) if ex["incident"] else ("Accommodation", RED)
+    self.text(title, x + 28, y, 44, col, step(-1) * out, bold=True)
+    sigs = " · ".join(FR_SIGNAL.get(s, s) for s in ex["signals"][:3])
+    y += 40
+    self.text(sigs, x + 28, y, 24, alpha=step(0) * out)
+    y += 34
+    dl = fr.get("dl", {})
+    self.text(f"Ce commit : +{dl.get('added', 0)} notes, +{dl.get('added_edges', 0)} liens, "
+              f"−{dl.get('removed', 0)} notes, −{dl.get('removed_edges', 0)} liens",
+              x + 28, y, 19, (0.6, 0.6, 0.6), step(0) * out, SANS)
+    y += 14
+    for i, (_, l) in enumerate(rows):
+        y += 30
+        self.text(l, x + 28, y, 21, (0.92, 0.92, 0.92), step(1 + i * 0.4) * out, SANS)
+    y += 22
+    base = 2 + 0.4 * len(rows)
+    for i, (label, a_, b_) in enumerate(ex["before_after"]):
+        y += 36
+        al = step(base + 0.3 * i) * out
+        changed = a_ != b_
+        self.text(label, x + 28, y, 19, (0.6, 0.6, 0.6), al, SANS)
+        self.text(a_, x + 330, y, 24, (0.7, 0.7, 0.7), al, bold=True)
+        c.set_source_rgba(0.6, 0.6, 0.6, al); c.set_line_width(2)
+        c.move_to(x + 412, y - 8); c.line_to(x + 440, y - 8); c.stroke()
+        c.move_to(x + 432, y - 14); c.line_to(x + 441, y - 8); c.line_to(x + 432, y - 2); c.stroke()
+        self.text(b_, x + 460, y, 24, AMBER if changed else (0.7, 0.7, 0.7), al, bold=True)
+    y += 16
+    for i, l in enumerate(reading):
+        y += 34
+        self.text(l, x + 28, y, 24, AMBER, step(base + 2 + 0.3 * i) * out)
+
+
+def _key_card(self, ts):
+    """Second intro card (7 s): how to read the film."""
+    a = ease(ts / 0.8) * (1 - ease((ts - 6.2) / 0.8))
+    cx, y = W / 2, H * 0.24
+    self.text("Comment lire ce film", cx, y, 60, alpha=a, anchor="c")
+    items = [
+        ((0.95, 0.95, 0.95), "Chaque image est un état du graphe : un commit git du vault."),
+        ((0.95, 0.95, 0.95), "Un changement devient mémoire s'il surprend par sa structure, pas par sa taille."),
+        (RED, "Losange rouge, accommodation : le schéma lui-même se réorganise (îlots qui fusionnent,"),
+        (RED, "    communautés redécoupées, cœur du graphe qui change)."),
+        (GREEN, "Point vert, assimilation : seuls les chemins bougent, dans un schéma qui tient."),
+        (AMBER, "Cercle doré : note née à ce commit.   Lien cyan : relation typée de l'ontologie."),
+    ]
+    for i, (rgb, txt) in enumerate(items):
+        y += 62
+        self.text(txt, cx, y, 30, rgb, a * ease((ts - 0.5 - 0.5 * i) / 0.6), SERIF, anchor="c")
+
+
+Renderer.event_card = _event_card
+Renderer.key_card = _key_card
 
 
 def main():
@@ -350,7 +551,10 @@ def main():
     for kind, s0, s1, k0, k1 in script.segs:
         if kind == "hold":
             fr = film.F[k0]
+            ex = r.expl[k0]
             chapters.append({"time": round(s0, 2), "date": fr["d"][:10], "notes": fr.get("notes", [])[:5],
+                             "lines": [t for _, t in ex["lines"]], "reading": ex["reading"],
+                             "before_after": ex["before_after"], "incident": ex["incident"],
                              "signal": max(((s, v) for s, v in fr["z"].items() if s != "growth"), key=lambda kv: kv[1])[0]})
     (OUT / "chapters.json").write_text(json.dumps(chapters, ensure_ascii=False, indent=1))
     n = int(script.duration * FPS)

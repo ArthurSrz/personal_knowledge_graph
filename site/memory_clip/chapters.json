@@ -1,6 +1,6 @@
 [
  {
-  "time": 15.27,
+  "time": 22.27,
   "date": "2025-04-25",
   "notes": [
    "Retrieval Augmented Generation",
@@ -9,10 +9,38 @@
    "Deployment",
    "Knowledge graph"
   ],
+  "lines": [
+   "15 îlots rejoignent un ensemble plus grand : « Chat modes » (12 notes), « Reproducibility » (9 notes), « Knowledge graph » (9 notes) et 12 autres.",
+   "Cœur (3-cœur) : de 34 à 110 notes · entrent : Data preparation, Evaluation metrics, Deployment…",
+   "Communautés : 4 communautés fusionnent autour de « Retrieval Augmented Generation » (53 notes) ; la communauté de « ML system » se scinde en 3."
+  ],
+  "reading": "Des savoirs séparés se raccordent : la connaissance naît des liens, pas des notes (Erdős–Rényi).",
+  "before_after": [
+   [
+    "modularité",
+    "0.81",
+    "0.76"
+   ],
+   [
+    "composante géante",
+    "64 %",
+    "81 %"
+   ],
+   [
+    "communautés",
+    "41",
+    "26"
+   ],
+   [
+    "taille du cœur",
+    "34",
+    "110"
+   ]
+  ],
   "signal": "merge"
  },
  {
-  "time": 32.2,
+  "time": 43.6,
   "date": "2026-06-11",
   "notes": [
    "Clause Classification Heuristic",
@@ -21,10 +49,37 @@
    "Boilerplate",
    "Model contract"
   ],
+  "lines": [
+   "Cœur : de 40 notes (4-cœur) à 6 notes (5-cœur) · entrent : Provenance, Clause Classification Heuristic, Bespoke… · sortent : Neural network models, Large Language Model, Evaluation metrics…",
+   "Communautés : 2 communautés fusionnent autour de « Data preparation » (48 notes) ; la communauté de « Large Language Model » se scinde en 2."
+  ],
+  "reading": "Ce que le graphe tient pour central change : le schéma se réorganise (Piaget, SLIMM).",
+  "before_after": [
+   [
+    "modularité",
+    "0.76",
+    "0.76"
+   ],
+   [
+    "composante géante",
+    "86 %",
+    "86 %"
+   ],
+   [
+    "communautés",
+    "30",
+    "34"
+   ],
+   [
+    "taille du cœur",
+    "40",
+    "6"
+   ]
+  ],
   "signal": "core_shift"
  },
  {
-  "time": 42.2,
+  "time": 58.0,
   "date": "2026-06-26",
   "notes": [
    "AI",
@@ -33,10 +88,36 @@
    "AI engineering",
    "AI stack"
   ],
+  "lines": [
+   "graph/ passe de 811 à 0 notes : le dossier a été vidé par une synchronisation, puis restauré neuf minutes plus tard."
+  ],
+  "reading": "Structurellement, c'est le plus grand changement de l'histoire du vault. Mais rien n'a été appris : la surprise ne suffit pas, il faut un critère de réalité.",
+  "before_after": [
+   [
+    "modularité",
+    "0.75",
+    "0.00"
+   ],
+   [
+    "composante géante",
+    "87 %",
+    "0 %"
+   ],
+   [
+    "communautés",
+    "33",
+    "0"
+   ],
+   [
+    "taille du cœur",
+    "16",
+    "0"
+   ]
+  ],
   "signal": "spectral"
  },
  {
-  "time": 47.0,
+  "time": 67.2,
   "date": "2026-06-28",
   "notes": [
    "excel",
@@ -45,10 +126,38 @@
    "handled-vs-gaps",
    "conditional-formatting"
   ],
+  "lines": [
+   "1 îlot rejoint un ensemble plus grand : « Schema design » (5 notes).",
+   "Cœur (5-cœur) : de 16 à 29 notes · entrent : Data, excel, Excel vs. Gsheet problem…",
+   "Communautés : 3 communautés fusionnent autour de « Fine-tuning » (80 notes) ; la communauté de « Fine-tuning » se scinde en 3."
+  ],
+  "reading": "Des savoirs séparés se raccordent : la connaissance naît des liens, pas des notes (Erdős–Rényi).",
+  "before_after": [
+   [
+    "modularité",
+    "0.74",
+    "0.73"
+   ],
+   [
+    "composante géante",
+    "87 %",
+    "88 %"
+   ],
+   [
+    "communautés",
+    "34",
+    "32"
+   ],
+   [
+    "taille du cœur",
+    "16",
+    "29"
+   ]
+  ],
   "signal": "merge"
  },
  {
-  "time": 57.27,
+  "time": 81.87,
   "date": "2026-07-25",
   "notes": [
    "ML models",
@@ -57,10 +166,37 @@
    "Data model",
    "Multilayer perceptron"
   ],
+  "lines": [
+   "Cœur (5-cœur) : de 29 à 56 notes · entrent : ML models, Model tuning, Model…",
+   "Communautés : 4 communautés fusionnent autour de « Data » (84 notes) ; la communauté de « Model » se scinde en 4."
+  ],
+  "reading": "Ce que le graphe tient pour central change : le schéma se réorganise (Piaget, SLIMM).",
+  "before_after": [
+   [
+    "modularité",
+    "0.68",
+    "0.67"
+   ],
+   [
+    "composante géante",
+    "89 %",
+    "89 %"
+   ],
+   [
+    "communautés",
+    "30",
+    "30"
+   ],
+   [
+    "taille du cœur",
+    "29",
+    "56"
+   ]
+  ],
   "signal": "core_shift"
  },
  {
-  "time": 61.93,
+  "time": 90.93,
   "date": "2026-07-25",
   "notes": [
    "Data",
@@ -69,10 +205,38 @@
    "Knowledge graph",
    "Python"
   ],
+  "lines": [
+   "4 îlots rejoignent un ensemble plus grand : « Unsloth » (2 notes), « Online prediction » (2 notes), « LLM Observability » (2 notes) et 1 autres.",
+   "Cœur (5-cœur) : de 56 à 60 notes · entrent : supervised learning, loss function, Reinforcement Learning…",
+   "Communautés : 8 communautés fusionnent autour de « Fine-tuning » (97 notes) ; la communauté de « Data » se scinde en 4."
+  ],
+  "reading": "Des savoirs séparés se raccordent : la connaissance naît des liens, pas des notes (Erdős–Rényi).",
+  "before_after": [
+   [
+    "modularité",
+    "0.66",
+    "0.65"
+   ],
+   [
+    "composante géante",
+    "89 %",
+    "93 %"
+   ],
+   [
+    "communautés",
+    "29",
+    "22"
+   ],
+   [
+    "taille du cœur",
+    "56",
+    "60"
+   ]
+  ],
   "signal": "merge"
  },
  {
-  "time": 74.07,
+  "time": 107.47,
   "date": "2026-11-16",
   "notes": [
    "Data leakage",
@@ -81,10 +245,37 @@
    "Group K-Fold Cross Validation",
    "feature"
   ],
+  "lines": [
+   "1 îlot rejoint un ensemble plus grand : « ML system monitoring » (3 notes).",
+   "Communautés : 4 communautés fusionnent autour de « CRISP-DM Process » (79 notes) ; la communauté de « CRISP-DM Process » se scinde en 2."
+  ],
+  "reading": "Des savoirs séparés se raccordent : la connaissance naît des liens, pas des notes (Erdős–Rényi).",
+  "before_after": [
+   [
+    "modularité",
+    "0.79",
+    "0.78"
+   ],
+   [
+    "composante géante",
+    "86 %",
+    "86 %"
+   ],
+   [
+    "communautés",
+    "55",
+    "54"
+   ],
+   [
+    "taille du cœur",
+    "10",
+    "10"
+   ]
+  ],
   "signal": "merge"
  },
  {
-  "time": 84.87,
+  "time": 122.67,
   "date": "2026-11-22",
   "notes": [
    "continuant",
@@ -93,10 +284,37 @@
    "Inference",
    "information content entity"
   ],
+  "lines": [
+   "Cœur : de 10 notes (5-cœur) à 8 notes (7-cœur) · entrent : continuant, generically dependent continuant, information content entity… · sortent : machine learning, Deep learning, artificial neural network…",
+   "Communautés : 4 communautés fusionnent autour de « Process » (107 notes) ; la communauté de « Provenance » se scinde en 5."
+  ],
+  "reading": "Ce que le graphe tient pour central change : le schéma se réorganise (Piaget, SLIMM).",
+  "before_after": [
+   [
+    "modularité",
+    "0.75",
+    "0.72"
+   ],
+   [
+    "composante géante",
+    "89 %",
+    "89 %"
+   ],
+   [
+    "communautés",
+    "52",
+    "51"
+   ],
+   [
+    "taille du cœur",
+    "10",
+    "8"
+   ]
+  ],
   "signal": "core_shift"
  },
  {
-  "time": 90.07,
+  "time": 132.27,
   "date": "2026-11-22",
   "notes": [
    "machine learning",
@@ -104,6 +322,33 @@
    "Provenance",
    "agent",
    "Data privacy"
+  ],
+  "lines": [
+   "Cœur : de 13 notes (7-cœur) à 49 notes (4-cœur) · entrent : Decision tree, Process, Embeddings… · sortent : continuant, generically dependent continuant, Programming language…",
+   "Communautés : 5 communautés fusionnent autour de « Process » (77 notes) ; la communauté de « continuant » se scinde en 10."
+  ],
+  "reading": "Les chemins entre concepts se déplacent : d'autres notes deviennent des ponts.",
+  "before_after": [
+   [
+    "modularité",
+    "0.69",
+    "0.68"
+   ],
+   [
+    "composante géante",
+    "89 %",
+    "58 %"
+   ],
+   [
+    "communautés",
+    "49",
+    "28"
+   ],
+   [
+    "taille du cœur",
+    "13",
+    "49"
+   ]
   ],
   "signal": "centrality_shift"
  }
