@@ -3,4 +3,12 @@ Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire,
 
 Quasi-universel et pourtant de plus en plus anachronique au vue de l'accélération du rythme de travail et de la production des connaissances. Garder un journal revient presque à porter un coup de couteau dans les rotatives déchainées de nos ordinateurs et, plus encore des monstres génératifs qui leur sont attachés : les *Large Language Models*. Les temporalités du Journal et du travail sont devenues si éloignées les unes des autres qu'on les croirait venues de deux mondes différents, s'affrontant dans nos têtes. 
 
-Car si le rythme de production de connaissances s'est accru dans des proportions inimaginables, le besoin de les tamiser pour en faire une mémoire durable est si fort qu'on ne peut tout simplement pas l'abandonner. C'est précisément ce qui préside à une sensation bien désagréable quand un LLM produit des tonnes de connaissance que nous ne lisons pas. Le volume et la rapidité de production de connaissance ne cadre tout simplement pas avec le temps plus long qui est nécessaire à l'être humain pour tamiser, intégrer et s'accomoder de nouvelles 
+Car si le rythme de production de connaissances s'est accru dans des proportions inimaginables, le besoin de les tamiser pour en faire une mémoire durable est si fort qu'on ne peut tout simplement pas l'abandonner. C'est précisément ce qui préside à une sensation bien désagréable quand un LLM produit des tonnes de connaissance que nous ne lisons pas. Le volume et la rapidité de production de connaissance ne cadre tout simplement pas avec le temps plus long qui est nécessaire à l'être humain pour tamiser, intégrer et s'accomoder de nouvelles connaissances. 
+
+C'est pour résoudre cette incompatibilité que j'ai créé il y a 2 ans une mémoire agentique. Disposant de toutes les données possibles sur cette mémoire agentique, j'ai pensé qu'il pouvait être intéressant de retracer une brève histoire d'une mémoire agentique. Car il est beaucoup d'initiatives aujourd'hui pour créer une forme de mémoire agentique mais moins de prises de recul sur la manière dont évolue une mémoire agentique, et des apprentissages que l'on peut en tirer. 
+
+## Il y a mémoire et mémoire 
+
+Tout d'abord, je m'arrête sur ce que je définis comme étant une mémoire agentique. De prime abord, je tiens à dire qu'une mémoire agentique n'est **pas** un simple enregistrement de différents types de données, comme le suggère beaucoup d'entreprises qui vendent des infrastructures de mémoire. 
+
+Une mémoire se distingue en bien des aspects d'une simple accumulation de donné
