@@ -1,0 +1,2 @@
+
+Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire, qui, au fil des jours, est passée du statut de simple appendice intellectuel à celui de partie intégrante, consubstantielle oserai-je écrire, de mon travail quotidien. Ce travail équivaut par bien des aspects à celui de la tenue d'un journal, exercice qui, du jeune adolescent  
