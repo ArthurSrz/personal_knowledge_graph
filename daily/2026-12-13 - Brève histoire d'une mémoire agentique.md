@@ -14,3 +14,4 @@ Tout d'abord, je m'arrête sur ce que je définis comme étant une mémoire agen
 Une mémoire se distingue en bien des aspects d'une simple accumulation de données. Pensez au simple fait qu'une mémoire n'est en rien passive, comme les données. Au contraire la mémoire s'insinue dans nos actes et pensées quotidiennes, elle est un processus actif qui façonne autant ce que nous faisons qu'elle enregistre ce que nous avons fait. En ce sens, une base de données *ad hoc* ne peut constituer une mémoire en tant que telle. Pour être qualifiée de mémoire, il faut que ces données interviennent, activement, spontanément ici et là dans ce qui est fait. 
 
 Très pragmatiquement, il faut donc que ces différents types de données interviennent dans l'[[action]] (*at run time*) pour être qualifiées de mémoire. Si vous travaillez sur [[Claude]], cette mémoire doit donc être appelées tout au long de vos conversations avec [[Claude]] : avant, pendant et après. 
+
