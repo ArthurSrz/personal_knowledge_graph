@@ -34,3 +34,5 @@ Quand la conversation est lancée, une mécanique suit à la fois les [[prompts]
 Le schéma qui les décrit est foncièrement abstrait mais parfaitement représentatif de ce qui se trouve dans la mémoire : 
 
 ![[graph_schema.png]]
+
+En premier lieu, se trouvent une suite de messages : les [[prompts]] et les réponses du modèle (*short-term [[memory]]*). Rien de plus, rien de moins, une suite de message. Ces messages déclenchent des formes de raisonnements (*[[reasoning]]*) dans lesquels un ensemble d'outils (*[[tools]]*) sont appelés. Ensemble ils forment des traces de raisonnements (*[[Reasoning]] [[memory]]*). Ces messages sont scrutées en [[permanence]] par le "passé", c'est à dire par l'ensemble de ce qui était déjà stocké. Le passé ici prend la forme d'entités (des noms communs, des concepts et des relations) qui forment une représentation du monde (on dit une *ontologie*) sous-jacente à toutes les opérations (Long-term [[memory]])
