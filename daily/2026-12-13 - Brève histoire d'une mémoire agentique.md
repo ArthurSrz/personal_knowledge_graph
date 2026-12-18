@@ -37,14 +37,20 @@ Le schéma qui les décrit est foncièrement abstrait mais parfaitement représe
 
 En premier lieu, se trouvent une suite de messages : les [[prompts]] et les réponses du modèle (*short-term [[memory]]*). Rien de plus, rien de moins, une suite de message. Ces messages déclenchent des formes de raisonnements (*[[reasoning]]*) dans lesquels un ensemble d'outils (*[[tools]]*) sont appelés. Ensemble ils forment des traces de raisonnements (*[[Reasoning]] [[memory]]*). Ces messages sont scrutées en [[permanence]] par le "passé", c'est à dire par l'ensemble de ce qui était déjà stocké. Le passé ici prend la forme d'entités (des noms communs, des concepts et des relations) qui forment une représentation du monde (on dit une *ontologie*) sous-jacente à toutes les opérations (long-term [[memory]]). Quand une entité est reconnue dans la suite de messages, une relation est créée entre ce message et l'entité en question. 
 
+#### 1.3 Faire intervenir cette base de souvenirs au moment où la conversation se fait
+
 J'ai précédemment décrit comment la conversation avec [[Claude]] est ingéré dans une base mémoire. Si je m'arrêtai là, il n'y aurait pas à proprement parler de mémoire mais seulement des archives (fort bien tenues certes !). Reste donc à faire le chemin inverse : partir du passé pour revenir au présent.
 
 Ce chemin, je l'ai confié à une seconde mécanique qui, en complément de la première qui écrit les souvenirs, les fait remonter. Concrètement, quand j'envoie un message, avant que [[Claude]] ne le lise, un [[hook]] le soumet au passé, qui l'examine de deux manières :
 1. par le nom. 
 2. par le sens. 
 
-Si un mot dans mon message est déjà présent dans le passé ou si le sens de mon message est proche d'un souvenir stocké, alors ils remontent dans le contexte de [[Claude]] 
+Si un mot dans mon message est déjà présent dans le passé ou si le sens de mon message est proche d'un souvenir stocké, alors ils remontent dans le contexte de [[Claude]]. Le passé ressurgit sur le présent, qui à son tour rejoint le passé. 
+
+Ainsi, avec cette double mécanique, on obtient réellement l'équivalent de notre mémoire. 
 
 
+## 2. Les évolutions d'une mémoire agentique dans le temps 
 
+Que peut-on apprendre d'une mémoire agentique ? Avec toute la mécanique décrite ci-dessus, on peut en apprendre beaucoup, en regardant particulièrement ce qui est appelé *long-term [[memory]]* dans la figure ci-dessous. En effet, par l'évolution des entités qui intègrent la mémoire, des nouveaux concepts 
 
