@@ -1,9 +1,9 @@
-
+![[graph_schema.png]]
 Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire, qui, au fil des jours, est passée du statut de simple appendice intellectuel à celui de partie intégrante, consubstantielle oserai-je écrire, de mon travail quotidien. Ce travail équivaut par bien des aspects à celui de la tenue d'un journal. Un exercice qui, du jeune adolescent à la recherche d'un confident imaginaire au grand écrivain consignant ses pensées en vue d'un prochain *opus*, apparaitra comme quasi-universel. 
 
 Quasi-universel et pourtant de plus en plus anachronique au vue de l'accélération du rythme de travail et de la production des connaissances. Garder un journal revient presque à porter un coup de couteau dans les rotatives déchainées de nos ordinateurs et, plus encore, de celles des monstres génératifs qui leur sont attachés : les *Large Language Models*. Les temporalités du journal et du travail sont devenues si éloignées les unes des autres qu'on les croirait venues de deux mondes différents, s'affrontant dans nos têtes. 
 
-Car si le rythme de production de connaissances s'est accru dans des proportions inimaginables, le besoin de les tamiser pour en faire une mémoire durable est si fort qu'on ne peut tout simplement pas l'abandonner. C'est précisément ce qui préside à une sensation bien désagréable quand un LLM produit des tonnes de connaissance que nous ne lisons pas. Le volume et la rapidité de production de connaissance ne cadre tout simplement pas avec le temps plus long qui est nécessaire à l'être humain pour tamiser, intégrer et s'accomoder de nouvelles connaissances. 
+Car si le rythme de production de connaissances s'est accru dans des proportions inimaginables, le besoin de les tamiser pour en faire une mémoire durable est si fort qu'on ne peut tout simplement pas s'y soustraire. C'est précisément ce qui préside à une sensation bien désagréable quand un LLM produit des tonnes de connaissance que nous ne lisons pas. Le volume et la rapidité de production de connaissance ne cadre tout simplement pas avec le temps plus long qui est nécessaire à l'être humain pour tamiser, intégrer et s'accomoder de nouvelles connaissances. 
 
 C'est pour résoudre cette incompatibilité que j'ai créé il y a 2 ans une mémoire agentique. Disposant de toutes les données possibles sur cette mémoire agentique, j'ai pensé qu'il pouvait être intéressant de retracer sa brève histoire. Car il est beaucoup d'initiatives aujourd'hui pour créer une forme de mémoire agentique mais moins de prises de recul sur la manière dont évolue une mémoire agentique, et des apprentissages que l'on peut en tirer. 
 
@@ -25,8 +25,12 @@ Appeler la mémoire avant le début d'une conversation correspond au réflexe qu
    
 #### 1.2 Créer une base de souvenirs au moment où la conversation se fait 
 
-Quand la conversation est lancée, 
+Quand la conversation est lancée, une mécanique suit à la fois les [[prompts]], la réponse du LLM et tous les appels aux outils de l'[[agent harness]]. J'aime voir ces trois flux de données comme une translation mécanique (aucune équivalence ici !) de la "mémoire vraie" dont parle Bergson dans *Mémoire et vie* (1975) : 
 
-> [!QUOTE] Mémoire et vie (Bergson, 1975) 
+> [!QUOTE] 
 > Coextensive à la conscience, elle retient et aligne à la suite les uns des autres tous nos états au fur et à mesure qu'ils se produisent, laissant à chaque fait sa place et par conséquent lui marquant sa date, se mouvant bien réellement dans le passé définitif et non pas (...) dans un présent qui recommence sans cesse
 
+
+Le schéma qui les décrit est foncièrement abstrait mais parfaitement représentatif de ce qui se trouve dans la mémoire : 
+
+![[graph_schema.png]]
