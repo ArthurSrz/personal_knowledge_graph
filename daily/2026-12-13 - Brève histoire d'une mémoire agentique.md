@@ -1,4 +1,4 @@
-![[graph_schema.png]]
+
 Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire, qui, au fil des jours, est passée du statut de simple appendice intellectuel à celui de partie intégrante, consubstantielle oserai-je écrire, de mon travail quotidien. Ce travail équivaut par bien des aspects à celui de la tenue d'un journal. Un exercice qui, du jeune adolescent à la recherche d'un confident imaginaire au grand écrivain consignant ses pensées en vue d'un prochain *opus*, apparaitra comme quasi-universel. 
 
 Quasi-universel et pourtant de plus en plus anachronique au vue de l'accélération du rythme de travail et de la production des connaissances. Garder un journal revient presque à porter un coup de couteau dans les rotatives déchainées de nos ordinateurs et, plus encore, de celles des monstres génératifs qui leur sont attachés : les *Large Language Models*. Les temporalités du journal et du travail sont devenues si éloignées les unes des autres qu'on les croirait venues de deux mondes différents, s'affrontant dans nos têtes. 
@@ -35,4 +35,7 @@ Le schéma qui les décrit est foncièrement abstrait mais parfaitement représe
 
 ![[graph_schema.png]]
 
-En premier lieu, se trouvent une suite de messages : les [[prompts]] et les réponses du modèle (*short-term [[memory]]*). Rien de plus, rien de moins, une suite de message. Ces messages déclenchent des formes de raisonnements (*[[reasoning]]*) dans lesquels un ensemble d'outils (*[[tools]]*) sont appelés. Ensemble ils forment des traces de raisonnements (*[[Reasoning]] [[memory]]*). Ces messages sont scrutées en [[permanence]] par le "passé", c'est à dire par l'ensemble de ce qui était déjà stocké. Le passé ici prend la forme d'entités (des noms communs, des concepts et des relations) qui forment une représentation du monde (on dit une *ontologie*) sous-jacente à toutes les opérations (Long-term [[memory]])
+En premier lieu, se trouvent une suite de messages : les [[prompts]] et les réponses du modèle (*short-term [[memory]]*). Rien de plus, rien de moins, une suite de message. Ces messages déclenchent des formes de raisonnements (*[[reasoning]]*) dans lesquels un ensemble d'outils (*[[tools]]*) sont appelés. Ensemble ils forment des traces de raisonnements (*[[Reasoning]] [[memory]]*). Ces messages sont scrutées en [[permanence]] par le "passé", c'est à dire par l'ensemble de ce qui était déjà stocké. Le passé ici prend la forme d'entités (des noms communs, des concepts et des relations) qui forment une représentation du monde (on dit une *ontologie*) sous-jacente à toutes les opérations (long-term [[memory]]). Quand une entité est reconnue dans la suite de messages, une relation est créée entre ce message et l'entité en question. 
+
+J'ai précédemment décrit comment 
+
