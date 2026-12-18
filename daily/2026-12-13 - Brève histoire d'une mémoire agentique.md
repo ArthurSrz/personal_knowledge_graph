@@ -24,3 +24,9 @@ Appeler la mémoire avant le début d'une conversation correspond au réflexe qu
 2. un deuxième qui m'affiche les définitions de ces concepts. Cela me permet surtout d'avoir en tête le vocabulaire précis à utiliser dans mes [[prompts]]. Une forme d'ancrage de vocabulaire si vous voulez. 
    
 #### 1.2 Créer une base de souvenirs au moment où la conversation se fait 
+
+Quand la conversation est lancée, 
+
+> [!QUOTE] Mémoire et vie (Bergson, 1975) 
+> Coextensive à la conscience, elle retient et aligne à la suite les uns des autres tous nos états au fur et à mesure qu'ils se produisent, laissant à chaque fait sa place et par conséquent lui marquant sa date, se mouvant bien réellement dans le passé définitif et non pas (...) dans un présent qui recommence sans cesse
+
