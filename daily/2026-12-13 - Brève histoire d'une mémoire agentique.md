@@ -85,4 +85,17 @@ En détail, voici les évènements marquants de cette histoire :
 2. Multiplication des relations entre souvenirs : très vite également, les souvenirs n'étaient plus liés 1 à 1 ou 2 à 2 mais "*n* à *n*". Cet évènement marque tout simplement un saut de complexité (et de richesse dans le graphe)
 3. Complexification de la filiation des souvenirs : là où un souvenir était souvent la conséquence d'un autre, la mémoire agentique s'est mise à trouver des filiations plurielles, créant ainsi des ponts entre des domaines de connaissances pourtant considérés comme distincts. Un exemple : l'entité "[[session]]", originellement conçue comme un évènement propre à un [[process]] (une "[[session]]" de travail), est aussi devenu une instantiation d'un contexte agentique (une [[session]] au sens d'une conversation avec un [[agent]] utilisant un contexte donné)
 4. Emergence de *hubs* : inélucablement, des souvenirs sont devenus centraux et structurant pour la mémoire. Dans mon cas et sans surprise, c'est le [[concept]] de "[[Data]]" qui est devenu un des centres clés de la mémoire. 
-5. 
+5. Réduction de la complexité des relations : comme un mouvement inverse du deuxième évènements, certains endroits du graphe sont venus s'appauvrir en relations. Comme si la mémoire s'appauvrissait faute d'avoir été maintenue.
+6. Division des *hubs* en communautés : comme mouvement inverse du quatrième évènement, certains hubs ont aussi fini par se dissoudre au profit de communautés de souvenirs de plus petites tailles 
+
+## 3. Ce que suppose une mémoire qui évolue 
+
+De cette histoire, je me permets de tirer trois hypothèses, qui ne valent à ce stade que pour une seule mémoire, la mienne : 
+
+1. **Une mémoire agentique respire.** Les relations se multiplient puis se réduisent, les *hubs* émergent puis se divisent. Je fais l'hypothèse que ces mouvements inverses forment un cycle : la mémoire accumule, puis se réorganise quand l'accumulation la rend illisible. 
+2. **Un souvenir vit tant qu'il est rappelé.** Un souvenir qui remonte dans une conversation a une chance d'y être corrigé, précisé, relié à d'autres. Celui qui ne remonte jamais se fige, et c'est peut-être ainsi que des pans entiers du graphe se sont appauvris. 
+3. **Une mémoire doit pouvoir se contredire.** Le [[concept]] de "[[session]]" a changé de sens en cours de route. Pour évoluer, la mémoire doit donc pouvoir réviser ce qu'elle tenait pour vrai (on parle de *[[belief revision]]*), et garder la trace de cette révision. 
+
+Ces trois hypothèses ramènent au principe posé au début de cet article. La condition *sine qua non* d'une mémoire agentique effective est d'être à la fois un **système d'enregistrement** et un **[[context|contexte]] dynamique** pour les [[agent|agents]]. Sans le premier, rien ne dure. Sans le second, rien ne revient, et ce qui ne revient pas ne peut pas évoluer. 
+
+Tout se joue donc dans le moment où le souvenir s'immisce : pendant que la conversation se fait, quand il peut encore en changer le cours et être changé par elle. C'est aussi là que se réconcilient, un peu, les deux temporalités du journal et de la machine. Je n'ai plus à tout relire pour me souvenir : il suffit que le bon souvenir revienne au bon moment. 
