@@ -20,4 +20,4 @@ Très pragmatiquement, il faut donc que ces différents types de données interv
 Appeler la mémoire avant le début d'une conversation correspond au réflexe que nous avons tous de nous rappeler les dernières choses que nous avons faites en lien une activité. Une stricte équivalence de ce que nous appelons *faire le point*. 
 
 [[Claude]] permet de faire le point par l'intermédiaire de *[[hook]]*, un petit mécanisme qui se déclenche automatiquement avant toute conversation avec un modèle et qui charge son contexte avec différents éléments. Dans mon cas j'ai décidé d'en avoir 2 : 
-1. un rappel 
+1. un [[hook]] qui charge les faits établis dans mes 3 dernières conversations avec [[Claude]]. Par exemple : "tel [[dashboard]] contient tel variable". A noter ici que les faits remontées font ap
