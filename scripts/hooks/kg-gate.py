@@ -21,6 +21,10 @@ from pathlib import Path
 
 VAULT = Path(os.environ.get("KG_VAULT", Path(__file__).resolve().parents[2]))
 MODE = os.environ.get("KG_GATE", "warn")
+# A venv is not portable and the vault is synced by iCloud: each Mac keeps its own
+# outside the vault; the in-vault one is the fallback (the Mac that created it).
+GATE_PY = next((p for p in (Path.home() / ".local/share/kg-gate/bin/python",
+                            VAULT / ".venv-gate/bin/python") if p.exists()), None)
 
 
 def future_content(tool, inp, path):
@@ -42,7 +46,7 @@ def log(session, verdict, note, detail=""):
 
 
 def run_gate(*args):
-    return subprocess.run([str(VAULT / ".venv-gate/bin/python"), str(VAULT / "scripts/reason.py"),
+    return subprocess.run([str(GATE_PY), str(VAULT / "scripts/reason.py"),
                            "gate", *args], capture_output=True, text=True, timeout=60)
 
 
@@ -112,6 +116,10 @@ def main():
     session = event.get("session_id", "?")
     handler = stop if event.get("hook_event_name") == "Stop" else pre_tool_use
     try:
+        if GATE_PY is None and MODE != "off":  # fail open, but leave a trace
+            return log(session, "erreur (pas de venv)", event.get("hook_event_name", "?"),
+                       "uv venv ~/.local/share/kg-gate && uv pip install --no-deps "
+                       "-p ~/.local/share/kg-gate/bin/python -r requirements-gate.txt")
         handler(event, session)
     except subprocess.TimeoutExpired:
         log(session, "erreur (timeout)", event.get("hook_event_name", "?"))

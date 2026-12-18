@@ -59,7 +59,12 @@ def kg_upsert_concept(name: str, frontmatter: str, body: str) -> str:
     except yaml.YAMLError as e:
         return f"Refusé : frontmatter YAML invalide ({e})."
     text = f"---\n{frontmatter.strip()}\n---\n{body.strip()}\n"
-    r = subprocess.run([str(VAULT / ".venv-gate/bin/python"), str(VAULT / "scripts/reason.py"), "gate",
+    from pathlib import Path
+    gate_py = next((p for p in (Path.home() / ".local/share/kg-gate/bin/python",  # per-Mac, outside iCloud
+                                VAULT / ".venv-gate/bin/python") if p.exists()), None)
+    if gate_py is None:
+        return "Refusé : venv du garde-fou introuvable (voir troubleshooting.md)."
+    r = subprocess.run([str(gate_py), str(VAULT / "scripts/reason.py"), "gate",
                         "--overlay", f"{name}={text}"], capture_output=True, text=True, timeout=60)
     verdict = {0: "acceptée", 2: "refusée"}.get(r.returncode, f"erreur (exit {r.returncode})")
     with open(STATS_DIR / "gate-log.md", "a", encoding="utf-8") as f:

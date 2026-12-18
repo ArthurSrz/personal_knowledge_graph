@@ -65,6 +65,8 @@ python3 -m venv --clear .venv-gate          # python3 = pyenv 3.13.1
 ### Prévention
 
 - Après une mise à jour ou une désinstallation de Python, vérifier `head -1 .venv-gate/pyvenv.cfg` : si le chemin `home` n'existe plus, recréer le venv avec la commande ci-dessus (~10 s).
+- Sur un second Mac (2026-12-15) : `.venv-gate` arrive par iCloud sans ses liens `bin/python` et avec les chemins de l'autre machine (`FileNotFoundError` dans le hook Stop). Un venv ne se synchronise pas : créer celui de la machine hors du vault, le hook et `kg_mcp.py` le cherchent là en premier.
+  `uv venv ~/.local/share/kg-gate --python 3.13 && uv pip install --no-deps -p ~/.local/share/kg-gate/bin/python -r requirements-gate.txt`
 
 ## 2026-12-12 — `smart_ylim()` plantait sur les plages inférieures à 1
 
