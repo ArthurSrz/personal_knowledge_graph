@@ -58,7 +58,21 @@ Le vrai défi est ici d'arriver à trouver des signaux clairs dans une grande ma
 
 Mon hypothèse a été ici que les signaux à prendre en compte étaient la modification de la structure même de la mémoire agentique. La mémoire étant ici représentée sous la forme d'un graphe, il s'agissait donc de détecter quand l'architecture d'un graphe changeait de formes. Ceci n'est qu'une hypothèse (simplificatrice), mais qui a l'avantage de rendre visible l'histoire de la mémoire agentique. 
 
-Une rapide revue de la littérature scientifique m'a permis de retenir 10 types de graphe, chacun pouvant expliquer 
+Une rapide revue de la littérature scientifique m'a permis de retenir 10 types de graphe qui peuvent signifier un changement dans l'état de la mémoire 
+
+| Type de graphe                                                                      | Etat de mémoire associé                                                                                                     | Référence scientifique                 |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Arbre, [[decision tree\|arbre de décision]], hiérarchie (DAG)                       | catégorise : un [[concept]] a une place, un parent ; proche d'une [[taxonomy\|taxonomie]]                                   | Thagard 1992                           |
+| [[bipartite graph\|Biparti]], [[Multipartite graph\|multiparti]]                    | relie deux sortes d'objets : épisodes ↔ concepts, instances ↔ classes                                                       | —                                      |
+| [[heterogeneous graph\|Hétérogène]], [[property graph model\|graphe de propriétés]] | redes liens *typés* : savoir *comment* deux choses sont reliées, pas seulement *qu'*elles le sont                           | —                                      |
+| Hypergraphe, complexe simplicial                                                    | un épisode lie n termes à la fois ; c'est irréductible à des paires                                                         | Battiston et al. 2020                  |
+| Multicouche                                                                         | plusieurs mémoires sur les mêmes nœuds (ici : la couche typée du frontmatter, la couche associative des wikilinks du texte) | Kivelä et al. 2014                     |
+| Temporel                                                                            | l'ordre des liens compte ; c'est la mémoire épisodique                                                                      | Holme & Saramäki 2012                  |
+| Graphe aléatoire, composante géante                                                 | sous un seuil de liens, des îlots ; au-dessus, d'un coup, un continent : l'*insight* comme transition de phase              | Erdős & Rényi 1960                     |
+| Petit monde                                                                         | [[clustering]] local fort, chemins courts : le rappel associatif rapide                                                     | Watts & Strogatz 1998                  |
+| Modulaire ([[community detection\|communautés]])                                    | des domaines ; un schéma consolidé est une communauté stable                                                                | Newman 2006 ; Blondel et al. 2008      |
+| Cœur–périphérie, k-cœurs                                                            | le noyau de ce qui est su solidement, la périphérie de ce qui est en cours d'acquisition                                    | Borgatti & Everett 2000 ; Seidman 1983 |
+
 
 
 
