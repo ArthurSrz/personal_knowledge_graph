@@ -73,8 +73,13 @@ Une rapide revue de la littérature scientifique m'a permis de retenir 10 types 
 | Modulaire ([[community detection\|communautés]])                                    | des domaines bien définis                                                                           | Newman 2006 ; Blondel et al. 2008      |
 | Cœur–périphérie, k-cœurs                                                            | un noyau avec une connaissance coeur, une périphérie avec les connaissances en cours d'acquisition  | Borgatti & Everett 2000 ; Seidman 1983 |
 
+Avec ces types en tête, j'ai pu retracer les moments précis où, dans l'histoire de la mémoire agentique, le type de graphe s'est modifiée. Ci-dessous le film qui la résume : 
 
 
+![[histoire_graphe.mp4]]
 
 
+En détail, voici les évènements marquants de cette histoire : 
 
+1. Ajout de layers de structuration : initialement, la mémoire ne comportait que des souvenirs qui, au gré de leur contenu, pouvait être liés les uns aux autres, puis, le 23 février 2025, les souvenirs se sont vus ajoutés une nouvelle couche de structuration, en l'occurence des méta-données. Un exemple : il existait dans ma mémoire un [[concept]] d'"[[artificial neural network]]" qui ne comportait qu'une définition au début, et qui à ce moment s'est vu ajoindre un ensemble de propriétés comme le fait qu'il pouvait être affilié aux techniques de [[deep learning]]. Je rattache cette évolution à celle qui nous arrive régulièrement quand, par exemple, nous ajoutons une grille de lecture à quelque chose que nous savions déjà. Un exemple personnel : je n'avais jamais compris qu'un organigramme ou une hiérarchie était une famille de graphe, jusqu'à ce que je le lise dans un livre. A ce moment, le [[concept]] d'organigramme s'est vu adjoindre une autre grille de lecture. 
+2. 
