@@ -1,5 +1,5 @@
 
-Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire, qui, au fil des jours, est passée du statut de simple appendice intellectuel à celui de partie intégrante, consubstantielle oserai-je écrire, de mon travail quotidien. Ce travail équivaut par bien des aspects à celui de la tenue d'un journal. Un exercice qui, du jeune adolescent à la recherche d'un confident imaginaire au grand écrivain consignant ses pensées en vue d'un prochain *opus*, apparaitra comme quasi-universel. 
+Depuis bientôt 2 ans, je travaille quotidiennement au polissage d'une mémoire, qui, au fil des jours, est passée du statut de simple appendice intellectuel à celui de partie intégrante, consubstantielle de mon travail quotidien. Ce travail équivaut par bien des aspects à celui de la tenue d'un journal. Un exercice qui, du jeune adolescent à la recherche d'un confident imaginaire au grand écrivain consignant ses pensées en vue d'un prochain *opus*, apparaitra comme quasi-universel. 
 
 Quasi-universel et pourtant de plus en plus anachronique au vue de l'accélération du rythme de travail et de la production des connaissances. Garder un journal revient presque à porter un coup de couteau dans les rotatives déchainées de nos ordinateurs et, plus encore, de celles des monstres génératifs qui leur sont attachés : les *Large Language Models*. Les temporalités du journal et du travail sont devenues si éloignées les unes des autres qu'on les croirait venues de deux mondes différents, s'affrontant dans nos têtes. 
 
@@ -88,14 +88,16 @@ En détail, voici les évènements marquants de cette histoire :
 5. Réduction de la complexité des relations : comme un mouvement inverse du deuxième évènements, certains endroits du graphe sont venus s'appauvrir en relations. Comme si la mémoire s'appauvrissait faute d'avoir été maintenue.
 6. Division des *hubs* en communautés : comme mouvement inverse du quatrième évènement, certains hubs ont aussi fini par se dissoudre au profit de communautés de souvenirs de plus petites tailles 
 
-## 3. Ce que suppose une mémoire qui évolue 
+## 3. Ce qu'une mémoire qui [[change]] de forme ajoute à un modèle qui n'en [[change]] pas
 
-De cette histoire, je me permets de tirer trois hypothèses, qui ne valent à ce stade que pour une seule mémoire, la mienne : 
+Des couches qui s'ajoutent, des liens qui se multiplient puis s'appauvrissent, des *hubs* qui émergent puis se divisent : en deux ans, ma mémoire agentique n'a pas seulement grossi, elle a plusieurs fois changé de forme. On pourrait n'y voir qu'une affaire d'architecture, intéressante pour qui aime les graphes. Mais cette mémoire intervient dans chacune de mes conversations avec [[Claude]]. Que se passe-t-il alors, de l'autre côté, pour le modèle qui la reçoit ?
 
-1. **Une mémoire agentique respire.** Les relations se multiplient puis se réduisent, les *hubs* émergent puis se divisent. Je fais l'hypothèse que ces mouvements inverses forment un cycle : la mémoire accumule, puis se réorganise quand l'accumulation la rend illisible. 
-2. **Un souvenir vit tant qu'il est rappelé.** Un souvenir qui remonte dans une conversation a une chance d'y être corrigé, précisé, relié à d'autres. Celui qui ne remonte jamais se fige, et c'est peut-être ainsi que des pans entiers du graphe se sont appauvris. 
-3. **Une mémoire doit pouvoir se contredire.** Le [[concept]] de "[[session]]" a changé de sens en cours de route. Pour évoluer, la mémoire doit donc pouvoir réviser ce qu'elle tenait pour vrai (on parle de *[[belief revision]]*), et garder la trace de cette révision. 
+Imaginons que je pose deux fois la même question à [[Claude]], à un an d'intervalle : « comment préparer cette [[session]] ? ». Le modèle est le même, les mots aussi. La première fois, le mot « [[session]] » fait remonter de ma mémoire ses voisins d'alors : un processus, une réunion de travail. La seconde, il ramène aussi un [[agent]], un contexte, une conversation. Le modèle n'a rien appris entre-temps, et pourtant il ne pense plus à la même chose.
 
-Ces trois hypothèses ramènent au principe posé au début de cet article. La condition *sine qua non* d'une mémoire agentique effective est d'être à la fois un **système d'enregistrement** et un **[[context|contexte]] dynamique** pour les [[agent|agents]]. Sans le premier, rien ne dure. Sans le second, rien ne revient, et ce qui ne revient pas ne peut pas évoluer. 
+C'est qu'un souvenir ne remonte jamais seul : il entraîne ses voisins. Quand la mémoire [[change]] de forme, ce ne sont donc pas seulement les souvenirs qui changent, mais les chemins qui y mènent. Un *hub* ramène un peu de tout. Divisé en communautés, il ramène un domaine précis. Un pont entre deux domaines fait surgir une idée que personne n'avait demandée.
 
-Tout se joue donc dans le moment où le souvenir s'immisce : pendant que la conversation se fait, quand il peut encore en changer le cours et être changé par elle. C'est aussi là que se réconcilient, un peu, les deux temporalités du journal et de la machine. Je n'ai plus à tout relire pour me souvenir : il suffit que le bon souvenir revienne au bon moment. 
+Piaget distinguait l'*assimilation*, qui fait entrer du nouveau dans une structure existante, de l'*accommodation*, qui transforme cette structure. Un modèle de langage, tel qu'on l'utilise, sait assimiler : il accueille ce qu'on met dans son contexte, puis l'oublie, et ses paramètres restent intacts. La mémoire, elle, s'accommode. Sur les 41 changements notables relevés dans la mienne, 30 sont de cet ordre.
+
+Voilà, je crois, ce qu'elle ajoute au modèle : non pas plus de connaissances, il en a déjà bien plus que moi, mais une **histoire**. Le modèle sait ce que les mots veulent dire en général. La mémoire lui apporte ce qu'ils sont devenus pour quelqu'un ! 
+
+À une condition : qu'elle soit à la fois un système d'enregistrement (pour que cette histoire s'écrive) et un contexte dynamique, pour qu'elle s'immisce au bon moment, quand la conversation se fait.
