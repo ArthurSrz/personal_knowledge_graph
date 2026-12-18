@@ -17,4 +17,4 @@ Très pragmatiquement, il faut donc que ces différents types de données interv
 
 ## Charger le souvenir de vos conversations récentes avec un *[[hook]]*
 
-Appeler la mémoire avant le début d'une conversation correspond à la tâche instinctive que nous faisons, à savoir se rappeler ce que nous avons fait juste avant 
+Appeler la mémoire avant le début d'une conversation correspond au réflexe que nous avons tous de nous rappeler les dernières choses que nous avons faites en lien une activité. Une stricte équivalence de ce que nous appelons *faire le point*. 
