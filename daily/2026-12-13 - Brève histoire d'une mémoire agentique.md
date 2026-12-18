@@ -7,7 +7,7 @@ Car si le rythme de production de connaissances s'est accru dans des proportions
 
 C'est pour résoudre cette incompatibilité que j'ai créé il y a 2 ans une mémoire agentique. Disposant de toutes les données possibles sur cette mémoire agentique, j'ai pensé qu'il pouvait être intéressant de retracer sa brève histoire. Car il est beaucoup d'initiatives aujourd'hui pour créer une forme de mémoire agentique mais moins de prises de recul sur la manière dont évolue une mémoire agentique, et des apprentissages que l'on peut en tirer. 
 
-## Il y a mémoire et mémoire 
+## 1. Il y a mémoire et mémoire 
 
 Tout d'abord, je m'arrête sur ce que je définis comme étant une mémoire agentique. De prime abord, je tiens à dire qu'une mémoire agentique n'est **pas** un simple enregistrement de différents types de données, comme le suggère beaucoup d'entreprises qui vendent des infrastructures de mémoire. 
 
@@ -15,9 +15,12 @@ Une mémoire se distingue en bien des aspects d'une simple accumulation de donn�
 
 Très pragmatiquement, il faut donc que ces différents types de données interviennent dans l'[[action]] (*at run time*) pour être qualifiées de mémoire. Si vous travaillez sur [[Claude]], cette mémoire doit donc être appelées tout au long de vos conversations avec [[Claude]] : avant, pendant et après. 
 
-## Charger le souvenir de vos conversations récentes avec un *[[hook]]*
+#### 1.1 Charger le souvenir de vos conversations récentes avec un *[[hook]]*
 
 Appeler la mémoire avant le début d'une conversation correspond au réflexe que nous avons tous de nous rappeler les dernières choses que nous avons faites en lien une activité. Une stricte équivalence de ce que nous appelons *faire le point*. 
 
 [[Claude]] permet de faire le point par l'intermédiaire de *[[hook]]*, un petit mécanisme qui se déclenche automatiquement avant toute conversation avec un modèle et qui charge son contexte avec différents éléments. Dans mon cas j'ai décidé d'en avoir 2 : 
-1. un [[hook]] qui charge les faits établis dans mes 3 dernières conversations avec [[Claude]]. Par exemple : "tel [[dashboard]] contient tel variable". A noter ici que les faits remontées font ap
+1. un premier qui charge les faits établis dans mes 3 dernières conversations avec [[Claude]]. Par exemple : "tel [[dashboard]] contient tel variable". A noter ici que ces faits impliquent forcément des concepts présents dans un glossaire que je maintiens. De cette manière, ces faits me sont forcément compréhensibles. Ce ne serait pas le cas si je laissais [[claude]] me faire un résumé de ce qu'il a fait lors de la dernière conversation et qui m'est grandement inaccessible. 
+2. un deuxième qui m'affiche les définitions de ces concepts. Cela me permet surtout d'avoir en tête le vocabulaire précis à utiliser dans mes [[prompts]]. Une forme d'ancrage de vocabulaire si vous voulez. 
+   
+#### 1.2 Créer une base de souvenirs au moment où la conversation se fait 
