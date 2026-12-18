@@ -36,21 +36,19 @@ C'est ce troisième point qui fonde notre approche. Bergson ne fournit pas un cr
 
 Chaque type ou propriété de graphe correspond à une manière de tenir une connaissance. C'est ce qui permet de lire un *changement* de type ou de propriété comme un acte de mémoire.
 
-| Type ou propriété | Ce que cela dit d'un état de mémoire | Référence |
-|---|---|---|
-| Arbre, [[decision tree\|arbre de décision]], hiérarchie (DAG) | catégoriser : un [[concept]] a une place, un parent ; c'est la [[taxonomy\|taxonomie]] | Thagard 1992 |
-| [[bipartite graph\|Biparti]], [[Multipartite graph\|multiparti]] | relier deux sortes d'objets : épisodes ↔ concepts, instances ↔ classes | — |
-| [[heterogeneous graph\|Hétérogène]], [[property graph model\|graphe de propriétés]] | des liens *typés* : savoir *comment* deux choses sont reliées, pas seulement *qu'*elles le sont | — |
-| Hypergraphe, complexe simplicial | un épisode lie n termes à la fois ; c'est irréductible à des paires | Battiston et al. 2020 |
-| Multicouche | plusieurs mémoires sur les mêmes nœuds (ici : la couche typée du frontmatter, la couche associative des wikilinks du texte) | Kivelä et al. 2014 |
-| Temporel | l'ordre des liens compte ; c'est la mémoire épisodique | Holme & Saramäki 2012 |
-| Graphe aléatoire, composante géante | sous un seuil de liens, des îlots ; au-dessus, d'un coup, un continent : l'*insight* comme transition de phase | Erdős & Rényi 1960 |
-| Petit monde | [[clustering]] local fort, chemins courts : le rappel associatif rapide | Watts & Strogatz 1998 |
-| Sans échelle | des concepts-hubs captent les nouveaux liens : l'attachement préférentiel aux schémas | Barabási & Albert 1999 ; Steyvers & Tenenbaum 2005 |
-| Modulaire ([[community detection\|communautés]]) | des domaines ; un schéma consolidé est une communauté stable | Newman 2006 ; Blondel et al. 2008 |
-| Cœur–périphérie, k-cœurs | le noyau de ce qui est su solidement, la périphérie de ce qui est en cours d'acquisition | Borgatti & Everett 2000 ; Seidman 1983 |
-| [[centrality\|Centralité]] d'intermédiarité | les concepts-ponts entre domaines, ceux par lesquels passe l'analogie | Freeman 1977 |
-| Densification | un domaine qui mûrit gagne plus de liens que de nœuds, et son diamètre rétrécit | Leskovec, Kleinberg & Faloutsos 2005 |
+| Type ou propriété                                                                   | Ce que cela dit d'un état de mémoire                                                                                        | Référence                                          |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Arbre, [[decision tree\|arbre de décision]], hiérarchie (DAG)                       | catégoriser : un [[concept]] a une place, un parent ; c'est la [[taxonomy\|taxonomie]]                                      | Thagard 1992                                       |
+| [[bipartite graph\|Biparti]], [[Multipartite graph\|multiparti]]                    | relier deux sortes d'objets : épisodes ↔ concepts, instances ↔ classes                                                      | —                                                  |
+| [[heterogeneous graph\|Hétérogène]], [[property graph model\|graphe de propriétés]] | des liens *typés* : savoir *comment* deux choses sont reliées, pas seulement *qu'*elles le sont                             | —                                                  |
+| Hypergraphe, complexe simplicial                                                    | un épisode lie n termes à la fois ; c'est irréductible à des paires                                                         | Battiston et al. 2020                              |
+| Multicouche                                                                         | plusieurs mémoires sur les mêmes nœuds (ici : la couche typée du frontmatter, la couche associative des wikilinks du texte) | Kivelä et al. 2014                                 |
+| Temporel                                                                            | l'ordre des liens compte ; c'est la mémoire épisodique                                                                      | Holme & Saramäki 2012                              |
+| Graphe aléatoire, composante géante                                                 | sous un seuil de liens, des îlots ; au-dessus, d'un coup, un continent : l'*insight* comme transition de phase              | Erdős & Rényi 1960                                 |
+| Petit monde                                                                         | [[clustering]] local fort, chemins courts : le rappel associatif rapide                                                     | Watts & Strogatz 1998                              |
+| Modulaire ([[community detection\|communautés]])                                    | des domaines ; un schéma consolidé est une communauté stable                                                                | Newman 2006 ; Blondel et al. 2008                  |
+| Cœur–périphérie, k-cœurs                                                            | le noyau de ce qui est su solidement, la périphérie de ce qui est en cours d'acquisition                                    | Borgatti & Everett 2000 ; Seidman 1983             |
+
 
 ## 3 bis. Ces types, mesurés sur le vault au fil des commits
 

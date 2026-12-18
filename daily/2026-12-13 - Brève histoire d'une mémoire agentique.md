@@ -54,7 +54,13 @@ Ainsi, avec cette double mécanique, on obtient réellement l'équivalent de not
 
 Que peut-on apprendre d'une mémoire agentique ? Avec toute la mécanique décrite ci-dessus, on peut en apprendre beaucoup, en regardant particulièrement ce qui est appelé *long-term [[memory]]* dans la figure ci-dessous. En effet, par l'évolution des entités qui intègrent la mémoire, des nouveaux concepts qui deviennent à la fois souvenirs et bouts de contexte actif (encore d'après la double mécanique de la mémoire), on peut retracer une histoire ! 
 
-Une histoire résumée dans ce petit bout de film : 
+Le vrai défi est ici d'arriver à trouver des signaux clairs dans une grande masse d'[[information]]. Un travail que nos cerveaux effectuent extrêmement bien quand les machines font avec beaucoup de difficultés (sans vouloir dévoiler la fin du film).
+
+Mon hypothèse a été ici que les signaux à prendre en compte étaient la modification de la structure même de la mémoire agentique. La mémoire étant ici représentée sous la forme d'un graphe, il s'agissait donc de détecter quand l'architecture d'un graphe changeait de formes. Ceci n'est qu'une hypothèse (simplificatrice), mais qui a l'avantage de rendre visible l'histoire de la mémoire agentique. 
+
+Une rapide revue de la littérature scientifique m'a permis de retenir 10 types de graphe, chacun pouvant expliquer 
+
+
 
 
 
