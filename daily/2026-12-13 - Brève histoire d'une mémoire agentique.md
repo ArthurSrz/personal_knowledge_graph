@@ -52,5 +52,9 @@ Ainsi, avec cette double mécanique, on obtient réellement l'équivalent de not
 
 ## 2. Les évolutions d'une mémoire agentique dans le temps 
 
-Que peut-on apprendre d'une mémoire agentique ? Avec toute la mécanique décrite ci-dessus, on peut en apprendre beaucoup, en regardant particulièrement ce qui est appelé *long-term [[memory]]* dans la figure ci-dessous. En effet, par l'évolution des entités qui intègrent la mémoire, des nouveaux concepts 
+Que peut-on apprendre d'une mémoire agentique ? Avec toute la mécanique décrite ci-dessus, on peut en apprendre beaucoup, en regardant particulièrement ce qui est appelé *long-term [[memory]]* dans la figure ci-dessous. En effet, par l'évolution des entités qui intègrent la mémoire, des nouveaux concepts qui deviennent à la fois souvenirs et bouts de contexte actif (encore d'après la double mécanique de la mémoire), on peut retracer une histoire ! 
+
+Cette histoire se trouve tout entière dans ce petit bout de film : 
+
+
 
